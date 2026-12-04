@@ -198,3 +198,96 @@ def evaluate_on_benign(
         'mean_confidence': float(np.mean(confs)),
         'top_false_families': fp_families.most_common(5),
     }
+
+
+def extend_benign_class(
+    src_dirs: Iterable[Path],
+    out_dir: Path,
+    tag: str,
+    max_files: int = 500,
+    per_folder: int = 25,
+    seed: int = 42,
+    min_size: int = 4 * 1024,
+    max_size: int = 10 * 1024 * 1024,
+) -> list[dict]:
+    """
+    Add more clean binaries to an existing Benign class without replacing it.
+
+    Diversity matters more than volume, so at most ``per_folder`` files are taken
+    from each top-level program folder (one application cannot dominate), files
+    already in the class are skipped by SHA-256, and every new row is tagged with
+    its source (e.g. 'iiot-windows', 'linux-elf') in manifest.csv.
+    """
+    import cv2
+    from modules.binary_to_image.converter import BinaryConverter
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    manifest = out_dir / 'manifest.csv'
+    old_rows: list[dict] = []
+    if manifest.exists():
+        with open(manifest, newline='', encoding='utf-8') as f:
+            old_rows = list(csv.DictReader(f))
+    seen = {r['sha256'] for r in old_rows}
+
+    by_folder: dict[str, list[tuple[Path, str]]] = {}
+    for src in src_dirs:
+        src = Path(src)
+        for path, fmt in iter_candidate_binaries([src], min_size, max_size):
+            try:
+                top = path.relative_to(src).parts[0]
+            except (ValueError, IndexError):
+                top = src.name
+            by_folder.setdefault(f'{src}|{top}', []).append((path, fmt))
+    rng = random.Random(seed)
+    picked: list[tuple[Path, str, str]] = []
+    for key, files in sorted(by_folder.items()):
+        rng.shuffle(files)
+        picked += [(p, f, key.split('|', 1)[1]) for p, f in files[:per_folder]]
+    rng.shuffle(picked)
+
+    conv = BinaryConverter(layout='malimg')
+    new_rows: list[dict] = []
+    for path, fmt, folder in picked:
+        if len(new_rows) >= max_files:
+            break
+        try:
+            data = path.read_bytes()
+        except (OSError, PermissionError):
+            continue
+        digest = hashlib.sha256(data).hexdigest()
+        if digest in seen:
+            continue
+        seen.add(digest)
+        try:
+            img = conv.layout_2d(data)
+        except ValueError:
+            continue
+        if not cv2.imwrite(str(out_dir / f'{digest}.png'), img):
+            continue
+        new_rows.append({'sha256': digest, 'name': path.name, 'format': fmt, 'size': len(data),
+                         'source': tag, 'folder': folder})
+
+    fields = ['sha256', 'name', 'format', 'size', 'source', 'folder']
+    with open(manifest, 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore')
+        w.writeheader()
+        for r in old_rows:
+            r.setdefault('source', r.get('source') or 'windows-system')
+            r.setdefault('folder', r.get('folder') or '')
+            w.writerow(r)
+        w.writerows(new_rows)
+    return new_rows
+
+
+def manifest_summary(out_dir: Path) -> dict:
+    """Counts by source tag and format, for the report."""
+    manifest = Path(out_dir) / 'manifest.csv'
+    if not manifest.exists():
+        return {}
+    with open(manifest, newline='', encoding='utf-8') as f:
+        rows = list(csv.DictReader(f))
+    return {'total': len(rows),
+            'by_source': dict(Counter((r.get('source') or 'windows-system') for r in rows)),
+            'by_format': dict(Counter(r['format'] for r in rows)),
+            'folders': len({(r.get('source'), r.get('folder')) for r in rows if r.get('folder')})}

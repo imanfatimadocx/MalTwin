@@ -13,6 +13,7 @@ SQLite log) so it never touches the developer's real data.
 import json
 
 import numpy as np
+import pandas as pd
 import pytest
 import torch  # imported in the main thread first: importing it inside the
               # app's script thread is very slow and makes AppTest time out
@@ -178,11 +179,70 @@ def test_hybrid_whatif_simulator_flags_novel_variant(env):
     assert "SUSPICIOUS" in txt and "NOVEL VARIANT" in txt
 
 
-@pytest.mark.rtm("AT-UI-09", "FR2.7")
-def test_digital_twin_page_reports_status(env):
+@pytest.mark.rtm("AT-UI-09", "FR2.7", "USE-3")
+def test_digital_twin_page_without_docker_explains_what_to_install(env, monkeypatch):
+    from modules.twin import controller as tw
+    monkeypatch.setattr(tw, "docker_status", lambda: (False, "Docker not installed"))
     at = _run(page="Digital Twin")
     txt = _text(at)
-    assert "implementation is scheduled" in txt and "Deployment prerequisites".upper() in txt.upper()
+    assert "Docker not installed" in txt and "Install Docker Desktop" in txt
+
+
+def _fake_twin(monkeypatch, tmp_path):
+    """Docker-free stand-in for the twin controller: a running plant and one finished run."""
+    from modules.twin import controller as tw
+    from modules.dynamic.zeek_parser import write_conn_log
+    nodes = [{"node": n, "role": tw.ROLES[n], "state": "running", "status": "Up", "ip": ip}
+             for n, ip in (("broker", "172.30.0.10"), ("plc", "172.30.0.20"), ("hmi", "172.30.0.30"))]
+    flows = pd.DataFrame({
+        "ts": [1.0, 2.0, 3.0], "uid": ["C1", "C2", "C3"],
+        "id.orig_h": [tw.config.TWIN_SANDBOX_IP, tw.config.TWIN_SANDBOX_IP, "172.30.0.30"],
+        "id.orig_p": [40000, 40001, 40002], "id.resp_h": ["172.30.0.150", "172.30.0.151", "172.30.0.20"],
+        "id.resp_p": [23, 23, 502], "proto": ["tcp"] * 3, "service": ["-", "-", "modbus"],
+        "duration": [0.01, 0.01, 5.0], "orig_bytes": [0, 0, 120], "resp_bytes": [0, 0, 100],
+        "conn_state": ["REJ", "REJ", "SF"], "local_orig": ["-"] * 3, "local_resp": ["-"] * 3,
+        "missed_bytes": [0] * 3, "history": ["Sr", "Sr", "ShADadFf"], "orig_pkts": [1, 1, 10],
+        "orig_ip_bytes": [40, 40, 520], "resp_pkts": [1, 1, 10], "resp_ip_bytes": [40, 40, 500],
+        "tunnel_parents": ["-"] * 3,
+        "label": ["Malicious", "Malicious", "benign"],
+        "detailed-label": ["PartOfAHorizontalPortScan", "PartOfAHorizontalPortScan", "-"]})
+    run_dir = tmp_path / "run1"; run_dir.mkdir()
+    write_conn_log(flows, run_dir / "conn.log", labelled=False)
+    write_conn_log(flows, run_dir / "conn.log.labeled", labelled=True)
+    result = tw.RunResult(run_id="20261205-000000-mt_scan", sample="mt_scan", sha256="ab" * 32,
+                          run_dir=str(run_dir), conn_log=str(run_dir / "conn.log"),
+                          labelled_log=str(run_dir / "conn.log.labeled"), flows=3, sandbox_flows=2,
+                          label_counts={"Malicious / PartOfAHorizontalPortScan": 2, "benign / -": 1},
+                          converter="builtin", capture_mode="bridge", started="2026-12-05T00:00:00",
+                          duration_s=12.0, sandbox_output=["[scan] done: 2 probes"])
+    monkeypatch.setattr(tw, "docker_status", lambda: (True, "Docker 27 · compose 2"))
+    monkeypatch.setattr(tw, "image_exists", lambda image: True)
+    monkeypatch.setattr(tw, "status", lambda: nodes)
+    monkeypatch.setattr(tw, "node_logs", lambda tail=25: ["hmi-1 | 10:00:00 [hmi] tank 60% pump on"])
+    monkeypatch.setattr(tw, "list_runs", lambda: [result.to_dict()])
+    calls = []
+    def fake_run(sample, duration=30, capture_mode="auto", converter=None, progress=None):
+        calls.append((sample, duration))
+        return result
+    monkeypatch.setattr(tw, "run_sample", fake_run)
+    return calls
+
+
+@pytest.mark.rtm("AT-UI-14", "FR2.1", "FR2.2", "FR2.3", "FR2.4", "FR2.5", "FR2.6")
+def test_digital_twin_page_runs_a_sample_and_shows_its_traffic(env, monkeypatch, tmp_path):
+    calls = _fake_twin(monkeypatch, tmp_path)
+    at = _run(page="Digital Twin")
+    txt = _text(at)
+    assert "Start twin" in [b.label for b in at.button]
+    assert "plc" in txt and "PLC (Modbus/TCP)" in txt and "running" in txt          # FR2.3
+    assert any("[hmi] tank 60%" in c.value for c in at.code)                         # FR2.2
+    [run] = [b for b in at.button if b.key == "twin_run"]
+    run.click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert calls and calls[0][0] == "mt_scan"                                       # FR2.5
+    txt = _text(at)
+    assert "Latest run" in txt.title() or "LATEST RUN" in txt.upper()
+    assert len(at.get("plotly_chart")) >= 2                                         # FR2.4
 
 
 @pytest.mark.rtm("AT-UI-10", "FR1.7")
@@ -250,3 +310,23 @@ def test_malimg_test_sample_can_be_analysed(env, monkeypatch):
     run.click().run()
     assert not at.exception, [e.value for e in at.exception]
     assert "Ground truth (Malimg test split):** `Allaple.A` — prediction correct" in _text(at)
+
+
+@pytest.mark.rtm("AT-UI-15", "FR7.4", "FR7.1")
+def test_hybrid_page_recognises_paired_evidence_from_the_twin(env):
+    sess = _uploaded_pe()
+    sha = sess[state.KEY_FILE_META]["sha256"]
+    sess[state.KEY_DETECTION] = {"predicted_family": "Benign", "confidence": 0.9,
+                                 "probabilities": {"Allaple.A": 0.05, "Benign": 0.9, "Yuner.A": 0.05},
+                                 "top3": [("Benign", 0.9)]}
+    sess[state.KEY_DYNAMIC_REPORT] = {"capture_score": 0.92, "dominant_behaviour": "PortScan",
+                                      "mitre": {"techniques": []}, "verdict": "MALICIOUS"}
+    sess[state.KEY_DYNAMIC_SOURCE] = {"name": "Digital Twin run x", "synthetic": False,
+                                      "paired_sha256": sha, "twin_run": "x"}
+    at = _run(page="Hybrid Verdict", **sess)
+    assert "Paired evidence" in _text(at)
+    [go] = [b for b in at.button if b.label == "Compute hybrid verdict"]
+    go.click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    res = at.session_state[state.KEY_FUSION_RESULT]
+    assert res["category"] == "NOVEL_VARIANT" and res["verdict"] != "BENIGN"

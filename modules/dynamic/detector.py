@@ -108,7 +108,8 @@ class DynamicDetector:
         self.classes_: list[str] = []
         self.benign_mean: Optional[np.ndarray] = None
         self.benign_std: Optional[np.ndarray] = None
-        self.malicious_threshold = 0.5
+        self.malicious_threshold = 0.5          # replaced by config at load time (see load())
+        self.capture_malicious = 0.8
 
     # ── training ────────────────────────────────────────────────────────────
     def fit(self, flows: pd.DataFrame, y: Optional[pd.Series] = None) -> 'DynamicDetector':
@@ -158,7 +159,7 @@ class DynamicDetector:
         profile = {str(k): int(v) for k, v in mal_behaviours.value_counts().items()}
         dominant = max(profile, key=profile.get) if profile else None
 
-        verdict = ('MALICIOUS' if capture_score >= 0.8 else
+        verdict = ('MALICIOUS' if capture_score >= self.capture_malicious else
                    'SUSPICIOUS' if capture_score >= self.malicious_threshold else 'BENIGN')
 
         explanation = self.explain(flows.loc[flagged]) if flagged.any() else []
@@ -296,6 +297,9 @@ class DynamicDetector:
         det.classes_ = blob['classes']
         det.benign_mean = blob['benign_mean']
         det.benign_std = blob['benign_std']
-        det.malicious_threshold = blob.get('malicious_threshold', 0.5)
+        # Thresholds come from config (data-driven via scripts/exp_thresholds.py --apply)
+        import config
+        det.malicious_threshold = float(config.DYNAMIC_FLOW_THRESHOLD)
+        det.capture_malicious = float(config.DYNAMIC_CAPTURE_MALICIOUS)
         det.metadata = blob.get('metadata', {})
         return det

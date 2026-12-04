@@ -112,7 +112,7 @@ def main():
               f"- Automated test cases in RTM: **{len(by_tc)}** ({sum(t['cases'] for t in by_tc.values())} executions incl. parameters)",
               f"- Passed: **{n_pass}**, failed: **{n_fail}**, skipped: **{len(by_tc) - n_pass - n_fail}**",
               f"- Requirements verified by test that are covered by at least one automated test: **{sum(1 for r in implemented if r[0] in req_tests)} / {len(implemented)}**",
-              f"- Deferred requirements (Digital Twin): {', '.join(r[0] for r in REQS if r[2].startswith('Deferred'))}",
+              f"- Deferred requirements: {', '.join(r[0] for r in REQS if r[2].startswith('Deferred'))}",
               f"- Verified by benchmark / inspection / user trial: {', '.join(r[0] for r in REQS if r[3] not in ('Test', 'Deferred'))}"]
     if unknown:
         lines.append(f"- WARNING: tests reference unknown requirement IDs: {unknown}")

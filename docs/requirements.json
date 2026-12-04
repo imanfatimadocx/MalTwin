@@ -95,50 +95,64 @@
    "id": "FR2.1",
    "text": "The system shall let the user start and stop the Digital Twin IIoT simulation from the dashboard.",
    "priority": "High",
-   "status": "Deferred (final evaluation)",
+   "status": "Implemented",
    "source": "SRS v1.0"
   },
   {
    "id": "FR2.2",
    "text": "The system shall display a live log of the traffic exchanged between simulated IIoT nodes.",
    "priority": "Medium",
-   "status": "Deferred (final evaluation)",
+   "status": "Implemented",
    "source": "SRS v1.0"
   },
   {
    "id": "FR2.3",
    "text": "The system shall display the status of each simulated node (PLC, HMI, sensor, sandbox).",
    "priority": "Medium",
-   "status": "Deferred (final evaluation)",
+   "status": "Implemented",
    "source": "SRS v1.0"
   },
   {
    "id": "FR2.4",
    "text": "The system shall display a chart of simulated traffic by protocol (Modbus, MQTT, other).",
    "priority": "Low",
-   "status": "Deferred (final evaluation)",
+   "status": "Implemented",
    "source": "SRS v1.0"
   },
   {
    "id": "FR2.5",
    "text": "The system shall execute each sample inside an isolated container network with no route to the host's network.",
    "priority": "High",
-   "status": "Deferred (final evaluation)",
+   "status": "Implemented",
    "source": "Added in revision"
   },
   {
    "id": "FR2.6",
    "text": "The system shall capture the network traffic of each simulation run and export it as a Zeek conn.log for dynamic analysis.",
    "priority": "High",
-   "status": "Deferred (final evaluation)",
+   "status": "Implemented",
    "source": "Added in revision"
   },
   {
    "id": "FR2.7",
-   "text": "The system shall show the planned Digital Twin architecture and live checks of its deployment prerequisites (Docker, Zeek, behaviour model).",
+   "text": "The system shall show the Digital Twin architecture and live checks of its deployment prerequisites (Docker, twin image, Zeek, behaviour model, live-sample switch).",
    "priority": "Low",
-   "status": "Implemented (design only)",
+   "status": "Implemented",
    "source": "Added in revision"
+  },
+  {
+   "id": "FR2.8",
+   "text": "The system shall provide harmless behaviour emulators (scan, C&C beacon, payload download, Modbus write attack, multistage, benign client) that can only reach the twin subnet.",
+   "priority": "High",
+   "status": "Implemented",
+   "source": "Added for final evaluation"
+  },
+  {
+   "id": "FR2.9",
+   "text": "The system shall label each twin capture (sample traffic by the sample's behaviour, plant traffic as benign) and store it for training and evaluating the dynamic model.",
+   "priority": "High",
+   "status": "Implemented",
+   "source": "Added for final evaluation"
   },
   {
    "id": "FR3.1",
@@ -281,6 +295,20 @@
    "source": "Added in revision"
   },
   {
+   "id": "FR4.15",
+   "text": "The system shall compare class-imbalance strategies (none, weighted loss, oversampling, SMOTE, byte-layout-preserving augmentation) on the same split and report the train–validation gap of each.",
+   "priority": "High",
+   "status": "Implemented",
+   "source": "Added for final evaluation"
+  },
+  {
+   "id": "FR4.16",
+   "text": "The system shall compare the CNN with classical (logistic regression, SVM, random forest, k-NN) and pretrained (ResNet-18, MobileNetV2) baselines on the same split.",
+   "priority": "High",
+   "status": "Implemented",
+   "source": "Added for final evaluation"
+  },
+  {
    "id": "FR5.1",
    "text": "The system shall run the detection model on the uploaded binary when the user requests it.",
    "priority": "High",
@@ -386,6 +414,13 @@
    "source": "Added in revision"
   },
   {
+   "id": "FR6.8",
+   "text": "The system shall compare the random forest with alternative classifiers (decision tree, gradient boosting, logistic regression, linear SVM, k-NN, MLP, naive Bayes) on the same flows and splits.",
+   "priority": "High",
+   "status": "Implemented",
+   "source": "Added for final evaluation"
+  },
+  {
    "id": "FR7.1",
    "text": "The system shall fuse the static confidence and the dynamic score into one verdict with an agreement category (confirmed, static only, novel variant, no evidence).",
    "priority": "High",
@@ -410,8 +445,15 @@
    "id": "FR7.4",
    "text": "The system shall evaluate fusion on paired static and dynamic evidence of the same samples.",
    "priority": "Medium",
-   "status": "Deferred (final evaluation)",
+   "status": "Implemented",
    "source": "Added in revision"
+  },
+  {
+   "id": "FR7.5",
+   "text": "The system shall choose its decision thresholds (static malware probability, confidence bands, flow and capture thresholds, fusion weights and thresholds) on validation data with ROC and precision–recall analysis, and load them at start-up.",
+   "priority": "High",
+   "status": "Implemented",
+   "source": "Added for final evaluation"
   },
   {
    "id": "FR-B1",
@@ -445,7 +487,7 @@
    "id": "FR-B5",
    "text": "When the Digital Twin is started, the system shall create the containers and the isolated network.",
    "priority": "High",
-   "status": "Deferred (final evaluation)",
+   "status": "Implemented",
    "source": "SRS v1.0"
   },
   {
@@ -475,8 +517,8 @@
    "id": "REL-3",
    "category": "Reliability",
    "text": "The Digital Twin shall run for at least 4 hours between failures.",
-   "status": "Deferred (final evaluation)",
-   "verification": "Deferred"
+   "status": "Implemented",
+   "verification": "Soak test (scripts/twin.py soak --hours 4)"
   },
   {
    "id": "REL-4",
@@ -580,8 +622,8 @@
    "id": "SEC-2",
    "category": "Security",
    "text": "The Digital Twin network shall be isolated from the host network.",
-   "status": "Deferred (final evaluation)",
-   "verification": "Deferred"
+   "status": "Implemented",
+   "verification": "Test"
   },
   {
    "id": "SEC-3",
@@ -948,7 +990,7 @@
     "FR-B5"
    ],
    "srs": "UC-04",
-   "planned": true,
+   "planned": false,
    "desc": "A sample is executed inside the isolated IIoT twin and its traffic is captured.",
    "pre": "Docker and Zeek are installed (UC-15).",
    "main": [
@@ -975,7 +1017,7 @@
     "FR2.4"
    ],
    "srs": "part of UC-04",
-   "planned": true,
+   "planned": false,
    "desc": "While a simulation runs, the researcher watches node status and traffic.",
    "pre": "A simulation is running (UC-13).",
    "main": [

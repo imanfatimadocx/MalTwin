@@ -38,6 +38,10 @@ def parse_args():
     p.add_argument('--logs', nargs='*', default=None,
                    help='conn.log(.labeled) files; default: search MALTWIN_DYNAMIC_DATA_DIR')
     p.add_argument('--data-dir', default=str(config.DYNAMIC_DATA_DIR))
+    p.add_argument('--twin-dir', default=str(config.TWIN_DATA_DIR),
+                   help='Labelled Digital Twin captures (scripts/twin.py collect); included if present')
+    p.add_argument('--no-twin', action='store_true',
+                   help='Train on IoT-23 only, without the Digital Twin captures')
     p.add_argument('--max-rows-per-file', type=int, default=200_000,
                    help='Uniform sample per file (IoT-23 files can hold millions of flows)')
     p.add_argument('--split', choices=['random', 'capture'], default='random',
@@ -108,6 +112,11 @@ def main():
     else:
         paths = args.logs or sorted(
             str(p) for p in Path(args.data_dir).rglob('conn.log*') if p.is_file())
+        twin_paths = [] if (args.logs or args.no_twin) else sorted(
+            str(p) for p in Path(args.twin_dir).rglob('conn.log.labeled') if p.is_file())
+        if twin_paths:
+            print(f"  + {len(twin_paths)} labelled Digital Twin capture(s) from {args.twin_dir}")
+        paths = paths + twin_paths
         if not paths:
             print(f"ERROR: no conn.log files found under {args.data_dir}.\n"
                   f"Download IoT-23 (lighter version) and extract it there, or pass --logs, "
@@ -119,7 +128,8 @@ def main():
         if 'behaviour' not in df.columns:
             print("ERROR: files are not labelled (no label/detailed-label columns)", file=sys.stderr)
             sys.exit(1)
-        source = 'IoT-23'
+        source = 'IoT-23' + (' + Digital Twin' if twin_paths else '')
+        df = df[df['label'].astype(str).str.lower() != 'unknown'].reset_index(drop=True)
 
     counts = df['behaviour'].value_counts()
     keep = counts[counts >= args.min_class_flows].index

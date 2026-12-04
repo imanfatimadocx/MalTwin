@@ -25,3 +25,9 @@ docs/rtm_results.json
 models/*.pt
 data/*_unused/
 .vscode/
+
+# Digital Twin: raw captures and per-run folders stay local; the compiled
+# emulator binaries are rebuilt from twin/emulators by `scripts/twin.py build`
+data/twin_runs/
+twin/samples/bin/
+data/processed/experiments/split_cache.npz

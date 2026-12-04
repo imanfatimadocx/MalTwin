@@ -131,6 +131,7 @@ def _load_test_sample(path, family: str) -> None:
     # Same resize as the training/evaluation loader
     img = cv2.resize(img, (config.IMG_SIZE, config.IMG_SIZE), interpolation=cv2.INTER_LINEAR)
     state.clear_file_state()
+    st.session_state['last_upload_bytes'] = None
     size = len(raw)
     st.session_state[state.KEY_IMG_ARRAY] = img.astype(np.uint8)
     st.session_state[state.KEY_FILE_META] = {
@@ -215,6 +216,8 @@ def _process_upload(uploaded_file) -> None:
     st.session_state[state.KEY_FILE_META] = get_file_metadata(
         file_bytes, uploaded_file.name, file_format
     )
+    # The Digital Twin page can run an uploaded ELF (live samples, if enabled)
+    st.session_state['last_upload_bytes'] = file_bytes if file_format == 'ELF' else None
     # Re-run once so the sidebar (drawn before this page) shows the new file
     st.rerun()
 

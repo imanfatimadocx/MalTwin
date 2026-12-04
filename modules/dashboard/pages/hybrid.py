@@ -95,7 +95,14 @@ def _render_evidence_mode(w_s, w_d, COLORS, section_header, kpi_card):
         st.info("Provide at least one source of evidence, or try the **What-if simulator** tab.")
         return
 
-    if det and dyn:
+    paired = bool(det and dyn and dyn_src.get('paired_sha256')
+                  and dyn_src.get('paired_sha256') == meta.get('sha256'))
+    if paired:
+        st.success(
+            "Paired evidence: the Digital Twin ran this exact binary (same SHA-256) and captured "
+            "its traffic, so both views describe the same sample."
+        )
+    elif det and dyn:
         st.warning(
             "Pairing note: in this phase the binary and the traffic capture are supplied "
             "separately, so the analyst asserts they belong to the same sample. Automatic "

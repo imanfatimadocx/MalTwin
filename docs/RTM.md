@@ -1,6 +1,6 @@
 # Requirement Traceability Matrix — MalTwin
 
-Generated 2026-10-16 21:38 by `scripts/generate_rtm.py` from a live test run. Each automated test case ID is an `@pytest.mark.rtm` marker on a real test in `tests/`.
+Generated 2026-12-04 19:48 by `scripts/generate_rtm.py` from a live test run. Each automated test case ID is an `@pytest.mark.rtm` marker on a real test in `tests/`.
 
 ## Requirements → automated tests
 
@@ -13,13 +13,15 @@ Generated 2026-10-16 21:38 by `scripts/generate_rtm.py` from a live test run. Ea
 | FR1.5 | The system shall let the user filter the detection history by malware family, minimum confidence and date range, and sort it by time. | Implemented | Test | AT-M6-03, AT-M6-04, AT-UI-11 | PASS |
 | FR1.6 | The system shall let the user export the filtered detection history as a CSV file. | Implemented | Test | AT-UI-11 | PASS |
 | FR1.7 | The system shall show in the sidebar whether a model is loaded, whether the dataset is available and which file is currently uploaded. | Implemented | Test | AT-UI-10 | PASS |
-| FR2.1 | The system shall let the user start and stop the Digital Twin IIoT simulation from the dashboard. | Deferred (final evaluation) | Deferred | — | — |
-| FR2.2 | The system shall display a live log of the traffic exchanged between simulated IIoT nodes. | Deferred (final evaluation) | Deferred | — | — |
-| FR2.3 | The system shall display the status of each simulated node (PLC, HMI, sensor, sandbox). | Deferred (final evaluation) | Deferred | — | — |
-| FR2.4 | The system shall display a chart of simulated traffic by protocol (Modbus, MQTT, other). | Deferred (final evaluation) | Deferred | — | — |
-| FR2.5 | The system shall execute each sample inside an isolated container network with no route to the host's network. | Deferred (final evaluation) | Deferred | — | — |
-| FR2.6 | The system shall capture the network traffic of each simulation run and export it as a Zeek conn.log for dynamic analysis. | Deferred (final evaluation) | Deferred | — | — |
-| FR2.7 | The system shall show the planned Digital Twin architecture and live checks of its deployment prerequisites (Docker, Zeek, behaviour model). | Implemented (design only) | Test | AT-UI-09 | PASS |
+| FR2.1 | The system shall let the user start and stop the Digital Twin IIoT simulation from the dashboard. | Implemented | Test | AT-UI-14, UT-TW-12 | PASS |
+| FR2.2 | The system shall display a live log of the traffic exchanged between simulated IIoT nodes. | Implemented | Test | AT-UI-14 | PASS |
+| FR2.3 | The system shall display the status of each simulated node (PLC, HMI, sensor, sandbox). | Implemented | Test | AT-UI-14, UT-TW-08 | PASS |
+| FR2.4 | The system shall display a chart of simulated traffic by protocol (Modbus, MQTT, other). | Implemented | Test | AT-UI-14, UT-TW-07 | PASS |
+| FR2.5 | The system shall execute each sample inside an isolated container network with no route to the host's network. | Implemented | Test | AT-UI-14, UT-TW-09, UT-TW-11 | PASS |
+| FR2.6 | The system shall capture the network traffic of each simulation run and export it as a Zeek conn.log for dynamic analysis. | Implemented | Test | AT-UI-14, UT-TW-01, UT-TW-02, UT-TW-03, UT-TW-04, UT-TW-14 | PASS |
+| FR2.7 | The system shall show the Digital Twin architecture and live checks of its deployment prerequisites (Docker, twin image, Zeek, behaviour model, live-sample switch). | Implemented | Test | AT-UI-09 | PASS |
+| FR2.8 | The system shall provide harmless behaviour emulators (scan, C&C beacon, payload download, Modbus write attack, multistage, benign client) that can only reach the twin subnet. | Implemented | Test | UT-TW-13 | PASS |
+| FR2.9 | The system shall label each twin capture (sample traffic by the sample's behaviour, plant traffic as benign) and store it for training and evaluating the dynamic model. | Implemented | Test | UT-TW-05, UT-TW-06 | PASS |
 | FR3.1 | The system shall accept PE and ELF binaries of up to 50 MB, identified by their magic bytes (MZ or 0x7F ELF). | Implemented | Test | AT-M2-03, AT-M2-04 | PASS |
 | FR3.2 | The system shall convert an accepted binary into a 128 × 128 grayscale image and display it within 3 seconds. | Implemented | Test | AT-M2-01, AT-M2-02, AT-UI-13 | PASS |
 | FR3.3 | The system shall display the file's metadata: name, size, format and SHA-256 hash. | Implemented | Test | AT-M2-06 | PASS |
@@ -40,6 +42,8 @@ Generated 2026-10-16 21:38 by `scripts/generate_rtm.py` from a live test run. Ea
 | FR4.12 | The system shall report results on a class-balanced test set (equal samples per family, repeated random draws) together with balanced accuracy. | Implemented | Test | AT-M5-12, AT-M5-13 | PASS |
 | FR4.13 | The system shall measure detection of families not seen in training with a leave-families-out experiment. | Implemented | Test | AT-M5-08 | PASS |
 | FR4.14 | The system shall include a Benign class built from clean system binaries and measure the false positive rate on clean files. | Implemented | Test | AT-M5-09, AT-M5-10 | PASS |
+| FR4.15 | The system shall compare class-imbalance strategies (none, weighted loss, oversampling, SMOTE, byte-layout-preserving augmentation) on the same split and report the train–validation gap of each. | Implemented | Test | UT-EX-01, UT-EX-02, UT-EX-03, UT-EX-04 | PASS |
+| FR4.16 | The system shall compare the CNN with classical (logistic regression, SVM, random forest, k-NN) and pretrained (ResNet-18, MobileNetV2) baselines on the same split. | Implemented | Test | UT-EX-04 | PASS |
 | FR5.1 | The system shall run the detection model on the uploaded binary when the user requests it. | Implemented | Test | AT-M5-02, AT-UI-03, AT-UI-04 | PASS |
 | FR5.2 | The system shall display the top-1 family with a confidence bar coloured green (≥ 80%), amber (50–79%) or red (< 50%). | Implemented | Test | AT-M5-03, AT-UI-04, AT-UI-13 | PASS |
 | FR5.3 | The system shall display a chart of the probability of every class. | Implemented | Test | AT-UI-04 | PASS |
@@ -55,24 +59,26 @@ Generated 2026-10-16 21:38 by `scripts/generate_rtm.py` from a live test run. Ea
 | FR6.5 | The system shall explain the capture verdict with feature importance and each feature's deviation from benign traffic. | Implemented | Test | AT-M9-05 | PASS |
 | FR6.6 | The system shall map observed behaviours to MITRE ATT&CK for ICS techniques. | Implemented | Test | AT-M9-05 | PASS |
 | FR6.7 | The system shall provide a Dynamic Analysis screen to upload a capture and view its results. | Implemented | Test | AT-UI-07 | PASS |
+| FR6.8 | The system shall compare the random forest with alternative classifiers (decision tree, gradient boosting, logistic regression, linear SVM, k-NN, MLP, naive Bayes) on the same flows and splits. | Implemented | Test | UT-EX-06 | PASS |
 | FR7.1 | The system shall fuse the static confidence and the dynamic score into one verdict with an agreement category (confirmed, static only, novel variant, no evidence). | Implemented | Test | AT-M10-01, AT-M10-02 | PASS |
 | FR7.2 | The system shall combine the MITRE techniques of both sources, tagged by the source that supports them. | Implemented | Test | AT-M10-03 | PASS |
 | FR7.3 | The system shall provide a Hybrid Verdict screen with a what-if simulator for the fusion rules. | Implemented | Test | AT-UI-08 | PASS |
-| FR7.4 | The system shall evaluate fusion on paired static and dynamic evidence of the same samples. | Deferred (final evaluation) | Deferred | — | — |
+| FR7.4 | The system shall evaluate fusion on paired static and dynamic evidence of the same samples. | Implemented | Test | — | — |
+| FR7.5 | The system shall choose its decision thresholds (static malware probability, confidence bands, flow and capture thresholds, fusion weights and thresholds) on validation data with ROC and precision–recall analysis, and load them at start-up. | Implemented | Test | UT-EX-05, UT-EX-06 | PASS |
 | FR-B1 | When a binary is uploaded, the system shall validate it, read its bytes and build the 2-D image. | Implemented | Test | AT-M2-01, AT-M2-02, AT-M2-08 | PASS |
 | FR-B2 | When detection is requested, the system shall load the model, preprocess the image and run a forward pass. | Implemented | Test | AT-M5-01, AT-M5-02, AT-M5-06, AT-UI-04 | PASS |
 | FR-B3 | When a detection result is available, the system shall log the event to SQLite without blocking the result. | Implemented | Test | AT-DB-01, AT-DB-05, AT-DB-07, AT-DB-08, AT-UI-04 | PASS |
 | FR-B4 | When a report is requested, the system shall compile it with the MITRE data of the predicted family. | Implemented | Test | AT-DB-07, AT-M8-03, AT-M8-04 | PASS |
-| FR-B5 | When the Digital Twin is started, the system shall create the containers and the isolated network. | Deferred (final evaluation) | Deferred | — | — |
+| FR-B5 | When the Digital Twin is started, the system shall create the containers and the isolated network. | Implemented | Test | UT-TW-10 | PASS |
 | FR-B6 | When a heatmap is requested, the system shall compute Grad-CAM through hooks on the last convolutional layer. | Implemented | Test | AT-M7-01, AT-M7-02, AT-M7-03 | PASS |
 | REL-1 | Identical input shall give identical results (variance < 0.5% over 10 runs). | Implemented | Test | AT-M2-09, AT-M5-05 | PASS |
 | REL-2 | Corrupt or malformed files shall be handled without a crash. | Implemented | Test | AT-DB-08, AT-M2-04, AT-M2-05, AT-M2-10, AT-M7-03 | PASS |
-| REL-3 | The Digital Twin shall run for at least 4 hours between failures. | Deferred (final evaluation) | Deferred | — | — |
+| REL-3 | The Digital Twin shall run for at least 4 hours between failures. | Implemented | Soak test (scripts/twin.py soak --hours 4) | — | — |
 | REL-4 | No detection record shall be lost on an unclean shutdown (SQLite WAL). | Implemented | Test | AT-DB-02 | PASS |
 | REL-5 | Two concurrent dashboard sessions shall not interfere with each other. | Implemented | Inspection | — | — |
 | USE-1 | A first-time user shall complete upload and detection in under 5 minutes. | Implemented | User trial | — | — |
 | USE-2 | Visual indicators shall be interpretable without a machine-learning background. | Implemented | Inspection | — | — |
-| USE-3 | Every error message shall state what happened, its cause and the action to take. | Implemented | Test | AT-UI-03, AT-UI-07 | PASS |
+| USE-3 | Every error message shall state what happened, its cause and the action to take. | Implemented | Test | AT-UI-03, AT-UI-07, AT-UI-09 | PASS |
 | USE-4 | Technical terms shall have tooltips. | Implemented | Inspection | — | — |
 | USE-5 | Reports shall download in under 10 seconds and open in standard viewers. | Implemented | Benchmark | — | — |
 | PER-1 | Conversion shall take < 3 s for files ≤ 10 MB and < 10 s for files ≤ 50 MB. | Implemented | Benchmark | — | — |
@@ -82,7 +88,7 @@ Generated 2026-10-16 21:38 by `scripts/generate_rtm.py` from a live test run. Ea
 | PER-5 | Report generation shall take < 10 s. | Implemented | Benchmark | — | — |
 | PER-6 | The database shall hold 100,000 records with queries under 500 ms. | Implemented | Benchmark | — | — |
 | SEC-1 | Uploaded files shall be processed only inside an isolated container. | Partial | Inspection | — | — |
-| SEC-2 | The Digital Twin network shall be isolated from the host network. | Deferred (final evaluation) | Deferred | — | — |
+| SEC-2 | The Digital Twin network shall be isolated from the host network. | Implemented | Test | UT-TW-09, UT-TW-10 | PASS |
 | SEC-3 | The database file shall have permission 600 (owner read/write only). | Implemented | Test | AT-DB-06 | PASS |
 | SEC-4 | SHA-256 shall be computed locally, with no external service. | Implemented | Test | AT-M2-06 | PASS |
 | SEC-5 | The dashboard shall be bound to localhost by default. | Implemented | Inspection | — | — |
@@ -99,6 +105,12 @@ Generated 2026-10-16 21:38 by `scripts/generate_rtm.py` from a live test run. Ea
 | AT-DB-06 | SEC-3 | `tests/test_db.py::test_database_file_permission_is_owner_only` | 1 | PASS |
 | AT-DB-07 | FR-B3, FR-B4 | `tests/test_db.py::test_report_event_references_its_detection` | 1 | PASS |
 | AT-DB-08 | FR-B3, REL-2 | `tests/test_db.py::test_foreign_key_and_check_constraints_are_enforced` | 1 | PASS |
+| UT-EX-01 | FR4.15 | `tests/test_experiments.py::test_smote_fills_small_classes_with_new_in_class_images` | 1 | PASS |
+| UT-EX-02 | FR4.15 | `tests/test_experiments.py::test_structure_preserving_augmentation_never_flips_or_rotates` | 1 | PASS |
+| UT-EX-03 | FR4.15 | `tests/test_experiments.py::test_train_cnn_records_overfitting_evidence` | 1 | PASS |
+| UT-EX-04 | FR4.15, FR4.16 | `tests/test_experiments.py::test_metrics_report_minority_recall_and_benign_fpr` | 1 | PASS |
+| UT-EX-05 | FR7.5 | `tests/test_experiments.py::test_threshold_table_offers_roc_and_pr_operating_points` | 1 | PASS |
+| UT-EX-06 | FR7.5, FR6.8 | `tests/test_experiments.py::test_out_of_fold_capture_scores_never_score_a_seen_capture` | 1 | PASS |
 | AT-M10-01 | FR7.1 | `tests/test_fusion.py::TestDecisionTable::test_cases` | 6 | PASS |
 | AT-M10-02 | FR7.1 | `tests/test_fusion.py::TestValidation::test_out_of_range` | 2 | PASS |
 | AT-M10-03 | FR7.2 | `tests/test_fusion.py::TestMitreMerge::test_corroborated_first_and_tagged` | 1 | PASS |
@@ -157,6 +169,20 @@ Generated 2026-10-16 21:38 by `scripts/generate_rtm.py` from a live test run. Ea
 | AT-M9-05 | FR6.4, FR6.5, FR6.6 | `tests/test_dynamic.py::TestDetector::test_malicious_capture_verdict_and_mitre` | 1 | PASS |
 | AT-M9-06 | FR6.4 | `tests/test_dynamic.py::TestDetector::test_benign_capture_verdict` | 1 | PASS |
 | AT-M9-07 | FR6.3 | `tests/test_dynamic.py::TestDetector::test_untrained_raises` | 1 | PASS |
+| UT-TW-01 | FR2.6 | `tests/test_twin.py::test_full_tcp_session_is_sf_with_zeek_history` | 1 | PASS |
+| UT-TW-02 | FR2.6 | `tests/test_twin.py::test_conn_state_follows_zeek_definitions` | 5 | PASS |
+| UT-TW-03 | FR2.6 | `tests/test_twin.py::test_udp_and_reused_ports_make_separate_connections` | 1 | PASS |
+| UT-TW-04 | FR2.6 | `tests/test_twin.py::test_non_pcap_file_is_rejected` | 1 | PASS |
+| UT-TW-05 | FR2.9 | `tests/test_twin.py::test_labels_sandbox_traffic_with_the_sample_and_the_rest_benign` | 1 | PASS |
+| UT-TW-06 | FR2.9 | `tests/test_twin.py::test_multistage_flows_are_labelled_by_stage_signature` | 1 | PASS |
+| UT-TW-07 | FR2.4 | `tests/test_twin.py::test_protocol_mix_groups_iiot_protocols` | 1 | PASS |
+| UT-TW-08 | FR2.3 | `tests/test_twin.py::test_status_lists_nodes_with_role_and_ip` | 1 | PASS |
+| UT-TW-09 | FR2.5, SEC-2 | `tests/test_twin.py::test_sandbox_runs_locked_down` | 1 | PASS |
+| UT-TW-10 | SEC-2, FR-B5 | `tests/test_twin.py::test_twin_network_is_internal_and_isolated` | 1 | PASS |
+| UT-TW-11 | FR2.5 | `tests/test_twin.py::test_live_samples_refused_unless_enabled` | 1 | PASS |
+| UT-TW-12 | FR2.1 | `tests/test_twin.py::test_run_refused_when_twin_not_running` | 1 | PASS |
+| UT-TW-13 | FR2.8 | `tests/test_twin.py::test_emulators_only_target_the_twin_subnet` | 1 | PASS |
+| UT-TW-14 | FR2.6 | `tests/test_twin.py::test_docker_missing_gives_actionable_error` | 1 | PASS |
 | AT-UI-01 | FR1.3 | `tests/test_ui.py::test_every_page_reachable_from_sidebar` | 1 | PASS |
 | AT-UI-02 | FR1.1, FR1.2 | `tests/test_ui.py::test_dashboard_shows_module_status_and_kpis` | 1 | PASS |
 | AT-UI-03 | USE-3, FR5.1 | `tests/test_ui.py::test_detection_without_upload_shows_guidance` | 1 | PASS |
@@ -165,16 +191,17 @@ Generated 2026-10-16 21:38 by `scripts/generate_rtm.py` from a live test run. Ea
 | AT-UI-06 | FR1.4, FR1.2 | `tests/test_ui.py::test_detection_appears_in_dashboard_history` | 1 | PASS |
 | AT-UI-07 | FR6.7, USE-3 | `tests/test_ui.py::test_dynamic_page_without_model_explains_how_to_train` | 1 | PASS |
 | AT-UI-08 | FR7.3 | `tests/test_ui.py::test_hybrid_whatif_simulator_flags_novel_variant` | 1 | PASS |
-| AT-UI-09 | FR2.7 | `tests/test_ui.py::test_digital_twin_page_reports_status` | 1 | PASS |
+| AT-UI-09 | FR2.7, USE-3 | `tests/test_ui.py::test_digital_twin_page_without_docker_explains_what_to_install` | 1 | PASS |
 | AT-UI-10 | FR1.7 | `tests/test_ui.py::test_sidebar_shows_model_and_file_status` | 1 | PASS |
 | AT-UI-11 | FR1.6, FR1.5 | `tests/test_ui.py::test_history_offers_csv_export` | 1 | PASS |
 | AT-UI-12 | FR5.8, FR1.2 | `tests/test_ui.py::test_benign_prediction_is_shown_as_benign` | 1 | PASS |
 | AT-UI-13 | FR3.2, FR5.2 | `tests/test_ui.py::test_malimg_test_sample_can_be_analysed` | 1 | PASS |
+| AT-UI-14 | FR2.1, FR2.2, FR2.3, FR2.4, FR2.5, FR2.6 | `tests/test_ui.py::test_digital_twin_page_runs_a_sample_and_shows_its_traffic` | 1 | PASS |
 
 ## Summary
 
-- Automated test cases in RTM: **79** (85 executions incl. parameters)
-- Passed: **79**, failed: **0**, skipped: **0**
-- Requirements verified by test that are covered by at least one automated test: **57 / 57**
-- Deferred requirements (Digital Twin): FR2.1, FR2.2, FR2.3, FR2.4, FR2.5, FR2.6, FR7.4, FR-B5, REL-3, SEC-2
-- Verified by benchmark / inspection / user trial: REL-5, USE-1, USE-2, USE-4, USE-5, PER-1, PER-2, PER-3, PER-4, PER-5, PER-6, SEC-1, SEC-5
+- Automated test cases in RTM: **100** (110 executions incl. parameters)
+- Passed: **100**, failed: **0**, skipped: **0**
+- Requirements verified by test that are covered by at least one automated test: **71 / 72**
+- Deferred requirements: 
+- Verified by benchmark / inspection / user trial: REL-3, REL-5, USE-1, USE-2, USE-4, USE-5, PER-1, PER-2, PER-3, PER-4, PER-5, PER-6, SEC-1, SEC-5

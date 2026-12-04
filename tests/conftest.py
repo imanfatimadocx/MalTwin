@@ -7,6 +7,9 @@ Shared pytest configuration and fixtures for MalTwin test suite.
 import json
 import os
 
+# Tests check the documented default thresholds, not ones tuned on a local dataset
+os.environ.setdefault('MALTWIN_USE_THRESHOLDS', '0')
+
 import pytest
 
 
