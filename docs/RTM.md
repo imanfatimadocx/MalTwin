@@ -1,6 +1,6 @@
 # Requirement Traceability Matrix — MalTwin
 
-Generated 2026-12-04 19:48 by `scripts/generate_rtm.py` from a live test run. Each automated test case ID is an `@pytest.mark.rtm` marker on a real test in `tests/`.
+Generated 2026-12-05 18:24 by `scripts/generate_rtm.py` from a live test run. Each automated test case ID is an `@pytest.mark.rtm` marker on a real test in `tests/`.
 
 ## Requirements → automated tests
 
@@ -60,10 +60,10 @@ Generated 2026-12-04 19:48 by `scripts/generate_rtm.py` from a live test run. Ea
 | FR6.6 | The system shall map observed behaviours to MITRE ATT&CK for ICS techniques. | Implemented | Test | AT-M9-05 | PASS |
 | FR6.7 | The system shall provide a Dynamic Analysis screen to upload a capture and view its results. | Implemented | Test | AT-UI-07 | PASS |
 | FR6.8 | The system shall compare the random forest with alternative classifiers (decision tree, gradient boosting, logistic regression, linear SVM, k-NN, MLP, naive Bayes) on the same flows and splits. | Implemented | Test | UT-EX-06 | PASS |
-| FR7.1 | The system shall fuse the static confidence and the dynamic score into one verdict with an agreement category (confirmed, static only, novel variant, no evidence). | Implemented | Test | AT-M10-01, AT-M10-02 | PASS |
+| FR7.1 | The system shall fuse the static confidence and the dynamic score into one verdict with an agreement category (confirmed, static only, novel variant, no evidence). | Implemented | Test | AT-M10-01, AT-M10-02, AT-UI-15 | PASS |
 | FR7.2 | The system shall combine the MITRE techniques of both sources, tagged by the source that supports them. | Implemented | Test | AT-M10-03 | PASS |
 | FR7.3 | The system shall provide a Hybrid Verdict screen with a what-if simulator for the fusion rules. | Implemented | Test | AT-UI-08 | PASS |
-| FR7.4 | The system shall evaluate fusion on paired static and dynamic evidence of the same samples. | Implemented | Test | — | — |
+| FR7.4 | The system shall evaluate fusion on paired static and dynamic evidence of the same samples. | Implemented | Test | AT-UI-15 | PASS |
 | FR7.5 | The system shall choose its decision thresholds (static malware probability, confidence bands, flow and capture thresholds, fusion weights and thresholds) on validation data with ROC and precision–recall analysis, and load them at start-up. | Implemented | Test | UT-EX-05, UT-EX-06 | PASS |
 | FR-B1 | When a binary is uploaded, the system shall validate it, read its bytes and build the 2-D image. | Implemented | Test | AT-M2-01, AT-M2-02, AT-M2-08 | PASS |
 | FR-B2 | When detection is requested, the system shall load the model, preprocess the image and run a forward pass. | Implemented | Test | AT-M5-01, AT-M5-02, AT-M5-06, AT-UI-04 | PASS |
@@ -197,11 +197,12 @@ Generated 2026-12-04 19:48 by `scripts/generate_rtm.py` from a live test run. Ea
 | AT-UI-12 | FR5.8, FR1.2 | `tests/test_ui.py::test_benign_prediction_is_shown_as_benign` | 1 | PASS |
 | AT-UI-13 | FR3.2, FR5.2 | `tests/test_ui.py::test_malimg_test_sample_can_be_analysed` | 1 | PASS |
 | AT-UI-14 | FR2.1, FR2.2, FR2.3, FR2.4, FR2.5, FR2.6 | `tests/test_ui.py::test_digital_twin_page_runs_a_sample_and_shows_its_traffic` | 1 | PASS |
+| AT-UI-15 | FR7.4, FR7.1 | `tests/test_ui.py::test_hybrid_page_recognises_paired_evidence_from_the_twin` | 1 | PASS |
 
 ## Summary
 
-- Automated test cases in RTM: **100** (110 executions incl. parameters)
-- Passed: **100**, failed: **0**, skipped: **0**
-- Requirements verified by test that are covered by at least one automated test: **71 / 72**
+- Automated test cases in RTM: **101** (111 executions incl. parameters)
+- Passed: **101**, failed: **0**, skipped: **0**
+- Requirements verified by test that are covered by at least one automated test: **72 / 72**
 - Deferred requirements: 
 - Verified by benchmark / inspection / user trial: REL-3, REL-5, USE-1, USE-2, USE-4, USE-5, PER-1, PER-2, PER-3, PER-4, PER-5, PER-6, SEC-1, SEC-5

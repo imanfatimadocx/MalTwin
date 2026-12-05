@@ -53,10 +53,10 @@ FR6.5,The system shall explain the capture verdict with feature importance and e
 FR6.6,The system shall map observed behaviours to MITRE ATT&CK for ICS techniques.,Implemented,Test,AT-M9-05,PASS
 FR6.7,The system shall provide a Dynamic Analysis screen to upload a capture and view its results.,Implemented,Test,AT-UI-07,PASS
 FR6.8,"The system shall compare the random forest with alternative classifiers (decision tree, gradient boosting, logistic regression, linear SVM, k-NN, MLP, naive Bayes) on the same flows and splits.",Implemented,Test,UT-EX-06,PASS
-FR7.1,"The system shall fuse the static confidence and the dynamic score into one verdict with an agreement category (confirmed, static only, novel variant, no evidence).",Implemented,Test,AT-M10-01 AT-M10-02,PASS
+FR7.1,"The system shall fuse the static confidence and the dynamic score into one verdict with an agreement category (confirmed, static only, novel variant, no evidence).",Implemented,Test,AT-M10-01 AT-M10-02 AT-UI-15,PASS
 FR7.2,"The system shall combine the MITRE techniques of both sources, tagged by the source that supports them.",Implemented,Test,AT-M10-03,PASS
 FR7.3,The system shall provide a Hybrid Verdict screen with a what-if simulator for the fusion rules.,Implemented,Test,AT-UI-08,PASS
-FR7.4,The system shall evaluate fusion on paired static and dynamic evidence of the same samples.,Implemented,Test,,
+FR7.4,The system shall evaluate fusion on paired static and dynamic evidence of the same samples.,Implemented,Test,AT-UI-15,PASS
 FR7.5,"The system shall choose its decision thresholds (static malware probability, confidence bands, flow and capture thresholds, fusion weights and thresholds) on validation data with ROC and precision–recall analysis, and load them at start-up.",Implemented,Test,UT-EX-05 UT-EX-06,PASS
 FR-B1,"When a binary is uploaded, the system shall validate it, read its bytes and build the 2-D image.",Implemented,Test,AT-M2-01 AT-M2-02 AT-M2-08,PASS
 FR-B2,"When detection is requested, the system shall load the model, preprocess the image and run a forward pass.",Implemented,Test,AT-M5-01 AT-M5-02 AT-M5-06 AT-UI-04,PASS
