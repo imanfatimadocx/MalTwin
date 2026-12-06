@@ -21,7 +21,6 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from PIL import Image
-from captum.attr import LayerGradCam
 
 import config
 from modules.enhancement.augmentor import get_val_transforms
@@ -73,6 +72,7 @@ def generate_gradcam(
         tensor.requires_grad_(True)
 
         # ── 2. Instantiate Captum LayerGradCam ────────────────────────────────
+        from captum.attr import LayerGradCam   # imported here so training does not need captum
         grad_cam = LayerGradCam(model, model.gradcam_layer)
 
         # ── 3. Compute attributions ────────────────────────────────────────────
