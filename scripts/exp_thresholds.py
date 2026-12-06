@@ -79,14 +79,19 @@ def static_part(policy: str) -> dict:
             if m.any() and correct_v[m].mean() >= target:
                 return float(t)
         return 0.99
-    green, amber = lowest_t(0.99), lowest_t(0.90)
+    green_data, amber_data = lowest_t(0.99), lowest_t(0.90)
+    # The data only says how low the bands *may* go: on validation every prediction at or
+    # above `green_data` is already ≥ 99 % correct. Never go below the previous, stricter
+    # cut-offs, so a green bar keeps meaning "very confident" to the analyst.
+    green, amber = max(green_data, 0.80), max(amber_data, 0.50)
     amber = min(amber, round(green - 0.05, 2))           # keep three distinct bands
     def band(lo, hi, conf, correct):
         m = (conf >= lo) & (conf < hi)
         return {'share': float(m.mean()), 'accuracy': float(correct[m].mean()) if m.any() else None}
     out['confidence_bands'] = {
-        'rule': 'green = lowest confidence with ≥ 99 % validation accuracy; amber = ≥ 90 %',
-        'green': green, 'amber': amber,
+        'rule': 'data-driven: lowest confidence with ≥ 99 % (green) / ≥ 90 % (amber) validation '
+                'accuracy; applied: the stricter of that and the previous 0.80 / 0.50',
+        'green': green, 'amber': amber, 'green_data': green_data, 'amber_data': amber_data,
         'validation': {'green': band(green, 1.01, conf_v, correct_v),
                        'amber': band(amber, green, conf_v, correct_v),
                        'red': band(0, amber, conf_v, correct_v)},
@@ -98,7 +103,8 @@ def static_part(policy: str) -> dict:
     print(f"  static malware threshold ({policy}) = {chosen:.3f}; "
           f"test TPR {out['malware_vs_benign']['test_at_chosen']['tpr']:.4f} "
           f"FPR {out['malware_vs_benign']['test_at_chosen']['fpr']:.4f}")
-    print(f"  confidence bands: green ≥ {green:.2f}, amber ≥ {amber:.2f}")
+    print(f"  confidence bands: data allow green ≥ {green_data:.2f}, amber ≥ {amber_data:.2f}; "
+          f"applied (stricter) green ≥ {green:.2f}, amber ≥ {amber:.2f}")
     return out
 
 
@@ -147,8 +153,14 @@ def dynamic_part(policy: str, twin: bool, seed: int) -> dict:
     return out
 
 
-def fusion_part(static_thr: dict, policy: str) -> dict:
-    """Grid search over the paired Digital Twin runs (scripts/evaluate_paired.py writes them)."""
+def fusion_part(static_thr: dict, dynamic_thr: dict, policy: str) -> dict:
+    """
+    Grid search over the paired Digital Twin runs (scripts/evaluate_paired.py writes them),
+    applying the same rule as modules.fusion.fuse(): a run is flagged when the fused score
+    reaches the suspicious threshold, or when it is a NOVEL VARIANT (static not confident,
+    dynamic confident), which is never reported as BENIGN. "Confident" uses the thresholds
+    chosen above: static malware threshold and capture-malicious threshold.
+    """
     path = config.PROCESSED_DIR / 'experiments' / 'paired_runs.json'
     if not path.exists():
         print("  (no paired runs yet — run scripts/evaluate_paired.py first) — skipped")
@@ -157,25 +169,32 @@ def fusion_part(static_thr: dict, policy: str) -> dict:
     if len({r['malicious'] for r in runs}) < 2:
         print("  (paired runs are all one class) — skipped")
         return {}
-    s = np.array([r['static_score'] for r in runs]); d = np.array([r['dynamic_score'] for r in runs])
+    s = np.nan_to_num(np.array([r['static_score'] for r in runs], dtype=float))
+    d = np.array([r['dynamic_score'] for r in runs], dtype=float)
     y = np.array([int(r['malicious']) for r in runs])
+    s_hi_t = (static_thr or {}).get('malware_vs_benign', {}).get('chosen_threshold', config.FUSION_STATIC_HIGH)
+    d_hi_t = (dynamic_thr or {}).get('capture', {}).get('chosen_threshold', config.FUSION_DYNAMIC_HIGH)
+    novel = (s < s_hi_t) & (d >= d_hi_t)
     best = None
     grid = []
     for w in np.round(np.arange(0.1, 0.91, 0.1), 2):
         fused = w * s + (1 - w) * d
         for t in np.round(np.arange(0.2, 0.91, 0.05), 2):
-            c = dx.confusion_at(y, fused, t)
+            flag = (fused >= t) | novel
+            c = {'tp': int((flag & (y == 1)).sum()), 'fp': int((flag & (y == 0)).sum()),
+                 'fn': int((~flag & (y == 1)).sum()), 'tn': int((~flag & (y == 0)).sum())}
             grid.append({'w_static': float(w), 'threshold': float(t), **c})
             key = (c['fn'], c['fp'], abs(w - 0.5))      # fewest misses, then fewest false alarms
             if best is None or key < best[0]:
                 best = (key, w, t, c)
     _, w, t, c = best
     print(f"  fusion: w_static {w:.1f}, suspicious threshold {t:.2f} → FN {c['fn']}, FP {c['fp']} "
-          f"over {len(runs)} paired runs")
+          f"over {len(runs)} paired runs (confident: static ≥ {s_hi_t:.2f}, dynamic ≥ {d_hi_t:.2f})")
     return {'n_runs': len(runs), 'chosen': {'w_static': float(w), 'suspicious': float(t),
-                                            'malicious': float(min(0.95, t + 0.30)), **c},
-            'grid': grid, 'rule': 'fewest missed malicious runs, then fewest false alarms; '
-                                  'MALICIOUS band = suspicious + 0.30'}
+                                            'malicious': float(min(0.95, t + 0.30)),
+                                            'static_high': float(s_hi_t), 'dynamic_high': float(d_hi_t), **c},
+            'grid': grid, 'rule': 'fewest missed malicious runs, then fewest false alarms, with the '
+                                  'NOVEL VARIANT escalation of fuse(); MALICIOUS band = suspicious + 0.30'}
 
 
 def main():
@@ -191,7 +210,7 @@ def main():
     print("[2/3] Dynamic thresholds")
     res['dynamic'] = dynamic_part(a.policy, not a.no_twin, a.seed)
     print("[3/3] Fusion thresholds (paired Digital Twin runs)")
-    res['fusion'] = fusion_part(res['static'], a.policy)
+    res['fusion'] = fusion_part(res['static'], res['dynamic'], a.policy)
     _plots(res)
     for part in ('static', 'dynamic'):
         for k in [k for k in res.get(part, {}) if k.startswith('_')]:
@@ -210,7 +229,8 @@ def main():
     if res['fusion']:
         f = res['fusion']['chosen']
         chosen.update({'fusion_static_weight': f['w_static'], 'fusion_dynamic_weight': 1 - f['w_static'],
-                       'fusion_suspicious': f['suspicious'], 'fusion_malicious': f['malicious']})
+                       'fusion_suspicious': f['suspicious'], 'fusion_malicious': f['malicious'],
+                       'fusion_static_high': f['static_high'], 'fusion_dynamic_high': f['dynamic_high']})
     print("\nChosen thresholds:\n" + json.dumps(chosen, indent=2))
     if a.apply:
         save_json({**chosen, 'source': 'scripts/exp_thresholds.py', 'policy': a.policy},

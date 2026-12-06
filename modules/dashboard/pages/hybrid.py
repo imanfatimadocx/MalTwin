@@ -35,8 +35,8 @@ def render():
                         help="Relative trust in the behavioural score.")
         st.caption(f"Verdict thresholds: MALICIOUS ≥ {config.FUSION_MALICIOUS_THRESHOLD:.2f}, "
                    f"SUSPICIOUS ≥ {config.FUSION_SUSPICIOUS_THRESHOLD:.2f}. "
-                   f"Static 'high' = confidence ≥ {config.CONFIDENCE_GREEN:.2f}; "
-                   f"dynamic 'high' = score ≥ 0.50.")
+                   f"Static 'high' = score ≥ {config.FUSION_STATIC_HIGH:.2f}; "
+                   f"dynamic 'high' = score ≥ {config.FUSION_DYNAMIC_HIGH:.2f}.")
     if w_s + w_d == 0:
         st.error("Error: both weights are zero. Cause: no source would contribute. "
                  "Action: give at least one source a positive weight.")

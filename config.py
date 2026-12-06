@@ -87,6 +87,9 @@ FUSION_STATIC_WEIGHT  = _thr("MALTWIN_FUSION_STATIC_WEIGHT",  "fusion_static_wei
 FUSION_DYNAMIC_WEIGHT = _thr("MALTWIN_FUSION_DYNAMIC_WEIGHT", "fusion_dynamic_weight", 0.5)
 FUSION_MALICIOUS_THRESHOLD  = _thr("MALTWIN_FUSION_MALICIOUS",  "fusion_malicious", 0.70)
 FUSION_SUSPICIOUS_THRESHOLD = _thr("MALTWIN_FUSION_SUSPICIOUS", "fusion_suspicious", 0.40)
+# A view is "confident" (for the agreement category) at or above these scores
+FUSION_STATIC_HIGH  = _thr("MALTWIN_FUSION_STATIC_HIGH",  "fusion_static_high", 0.80)
+FUSION_DYNAMIC_HIGH = _thr("MALTWIN_FUSION_DYNAMIC_HIGH", "fusion_dynamic_high", 0.50)
 
 # ── Dynamic model ──────────────────────────────────────────────────────────────
 DYNAMIC_FLOW_THRESHOLD    = _thr("MALTWIN_DYNAMIC_FLOW_THRESHOLD", "dynamic_flow_threshold", 0.5)

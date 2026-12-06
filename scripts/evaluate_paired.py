@@ -134,6 +134,8 @@ def main():
                           'flow': config.DYNAMIC_FLOW_THRESHOLD,
                           'fusion_suspicious': config.FUSION_SUSPICIOUS_THRESHOLD,
                           'fusion_malicious': config.FUSION_MALICIOUS_THRESHOLD,
+                          'static_high': config.FUSION_STATIC_HIGH,
+                          'dynamic_high': config.FUSION_DYNAMIC_HIGH,
                           'weights': [config.FUSION_STATIC_WEIGHT, config.FUSION_DYNAMIC_WEIGHT]},
            'static_only': summary(df['static_score'].fillna(0) >= config.STATIC_MALWARE_THRESHOLD)
            if has_static.any() else None,
@@ -158,7 +160,7 @@ def _plot(df, path):
     fig, ax = plt.subplots(figsize=(6, 5))
     for s, g in df.groupby('sample'):
         ax.scatter(g['static_score'].fillna(0), g['dynamic_score'], label=s, s=40, alpha=.8)
-    ax.axvline(config.CONFIDENCE_GREEN, ls=':', c='grey'); ax.axhline(0.5, ls=':', c='grey')
+    ax.axvline(config.FUSION_STATIC_HIGH, ls=':', c='grey'); ax.axhline(config.FUSION_DYNAMIC_HIGH, ls=':', c='grey')
     ax.set_xlim(-0.02, 1.02); ax.set_ylim(-0.02, 1.02)
     ax.set_xlabel('static score (CNN malware probability)'); ax.set_ylabel('dynamic capture score')
     ax.text(0.02, 0.97, 'NOVEL VARIANT', va='top', fontsize=8); ax.text(0.83, 0.97, 'CONFIRMED', va='top', fontsize=8)

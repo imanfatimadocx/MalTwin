@@ -21,8 +21,10 @@ Verdict
   BENIGN      otherwise
 
 Agreement category (why the verdict was reached — shown to the analyst)
-  static high  = static_conf   ≥ CONFIDENCE_GREEN (0.80)
-  dynamic high = dynamic_score ≥ 0.50
+  static high  = static_conf   ≥ FUSION_STATIC_HIGH  (default 0.80; set to the static
+                                                    malware threshold by exp_thresholds.py)
+  dynamic high = dynamic_score ≥ FUSION_DYNAMIC_HIGH (default 0.50; set to the capture
+                                                    MALICIOUS threshold by exp_thresholds.py)
 
   | static high | dynamic high | category        | meaning                                              |
   |-------------|--------------|-----------------|------------------------------------------------------|
@@ -112,8 +114,8 @@ def fuse(
     dynamic_mitre: Optional[dict] = None,
     w_static: float = config.FUSION_STATIC_WEIGHT,
     w_dynamic: float = config.FUSION_DYNAMIC_WEIGHT,
-    static_high: float = config.CONFIDENCE_GREEN,
-    dynamic_high: float = 0.5,
+    static_high: float = config.FUSION_STATIC_HIGH,
+    dynamic_high: float = config.FUSION_DYNAMIC_HIGH,
     malicious_t: float = config.FUSION_MALICIOUS_THRESHOLD,
     suspicious_t: float = config.FUSION_SUSPICIOUS_THRESHOLD,
 ) -> FusionResult:
