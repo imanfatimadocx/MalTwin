@@ -58,6 +58,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('--oversample', type=str,   default=config.OVERSAMPLE_STRATEGY,
                         choices=['oversample_minority', 'sqrt_inverse', 'uniform'],
                         help='Class oversampling strategy for training loader')
+    parser.add_argument('--balance', type=str, default='oversample', choices=['oversample', 'smote'],
+                        help="'oversample' = class-aware sampler (repeats images); 'smote' = add SMOTE "
+                             "images up to --smote-target per class and shuffle normally (best in "
+                             "scripts/exp_imbalance.py)")
+    parser.add_argument('--smote-target', type=int, default=600,
+                        help='With --balance smote: minimum images per class after SMOTE')
     parser.add_argument('--augment', action='store_true',
                         help='Enable rotation/flip/brightness augmentation (off by default: it '
                              'reorders bytes and lowered accuracy in the Eval 3 ablation)')
@@ -118,12 +124,30 @@ def main():
         print(f"ERROR building DataLoaders: {e}", file=sys.stderr)
         sys.exit(2)
 
+    if args.balance == 'smote':
+        try:
+            from torch.utils.data import DataLoader, TensorDataset
+            from modules.experiments import static_exp as sx
+            arr = sx.load_split_arrays(Path(args.data_dir), config.IMG_SIZE, seed=args.seed)
+            Xtr, ytr = arr['train']
+            Xs, ys = sx.smote_images(Xtr, ytr, args.smote_target, seed=args.seed)
+            print(f"  SMOTE:          {len(Xtr):,} → {len(Xs):,} training images "
+                  f"(every class ≥ {args.smote_target})")
+            g = torch.Generator(); g.manual_seed(args.seed)
+            train_loader = DataLoader(
+                TensorDataset(sx.to_tensor(Xs), torch.from_numpy(np.asarray(ys, dtype=np.int64))),
+                batch_size=args.batch_size, shuffle=True, drop_last=True, generator=g,
+                pin_memory=(config.DEVICE.type == 'cuda'))
+        except Exception as e:
+            print(f"ERROR building SMOTE training set: {e}", file=sys.stderr)
+            sys.exit(2)
+
     print(f"  Train batches:  {len(train_loader)}")
     print(f"  Val batches:    {len(val_loader)}")
     print(f"  Test batches:   {len(test_loader)}")
     print(f"  Classes:        {len(class_names)}")
     print(f"  Augmentation:   {'ON (--augment)' if args.use_augment else 'OFF'}")
-    print(f"  Oversample:     {args.oversample}")
+    print(f"  Balancing:      {'SMOTE' if args.balance == 'smote' else 'oversampling (' + args.oversample + ')'}")
 
     # ── 4. Build model ─────────────────────────────────────────────────────────
     print("\n[3/6] Initialising model...")
