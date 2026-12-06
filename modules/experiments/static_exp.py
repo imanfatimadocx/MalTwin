@@ -314,14 +314,18 @@ def classical_models(seed: int = 42) -> dict:
     from sklearn.neighbors import KNeighborsClassifier
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
-    from sklearn.svm import SVC, LinearSVC
+    from sklearn.linear_model import SGDClassifier
+    from sklearn.svm import SVC
     return {
         'Logistic Regression': make_pipeline(StandardScaler(), LogisticRegression(
             max_iter=2000, class_weight='balanced', random_state=seed)),
-        'Linear SVM': make_pipeline(StandardScaler(), LinearSVC(
-            class_weight='balanced', max_iter=5000, random_state=seed)),
+        # Linear SVM trained by SGD on the hinge loss: same model as LinearSVC, but it
+        # finishes in seconds instead of stalling on 26 non-separable one-vs-rest problems
+        'Linear SVM': make_pipeline(StandardScaler(), SGDClassifier(
+            loss='hinge', alpha=1e-4, max_iter=200, tol=1e-3, class_weight='balanced',
+            n_jobs=-1, random_state=seed)),
         'SVM (RBF)': make_pipeline(StandardScaler(), SVC(
-            kernel='rbf', C=10, gamma='scale', class_weight='balanced', probability=True,
+            kernel='rbf', C=10, gamma='scale', class_weight='balanced',
             random_state=seed)),
         'Random Forest': RandomForestClassifier(
             n_estimators=300, class_weight='balanced_subsample', n_jobs=-1, random_state=seed),
