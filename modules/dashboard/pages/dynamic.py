@@ -54,7 +54,7 @@ def render():
     apply_theme()
     st.title("Dynamic Analysis")
     st.caption("Behavioural detection from network traffic captured while a sample runs "
-               "(Zeek conn.log — IoT-23 today, Digital Twin captures in the next phase).")
+               "(Zeek conn.log — from IoT-23 or from a Digital Twin run).")
     st.markdown("---")
 
     det = _load_detector()
