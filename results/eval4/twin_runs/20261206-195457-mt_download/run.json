@@ -1,0 +1,28 @@
+{
+  "run_id": "20261206-195457-mt_download",
+  "sample": "mt_download",
+  "sha256": "7022207bc03213df12266d45eb1c7b75c7a076b8159ad501a1d9e8d86e1a30ab",
+  "run_dir": "E:\\MalTwin\\MalTwin\\data\\twin_runs\\20261206-195457-mt_download",
+  "conn_log": "E:\\MalTwin\\MalTwin\\data\\twin_runs\\20261206-195457-mt_download\\conn.log",
+  "labelled_log": "E:\\MalTwin\\MalTwin\\data\\twin_runs\\20261206-195457-mt_download\\conn.log.labeled",
+  "flows": 28,
+  "sandbox_flows": 8,
+  "label_counts": {
+    "Malicious / C&C-FileDownload": 8,
+    "benign / -": 20
+  },
+  "converter": "zeek",
+  "capture_mode": "bridge",
+  "started": "2026-12-06T19:54:58+00:00",
+  "duration_s": 38.1,
+  "sandbox_output": [
+    "[download] /bins/mt.arm7 -> 65692 bytes",
+    "[download] /bins/mt.mips -> 65692 bytes",
+    "[download] /bins/mt.x86 -> 65692 bytes",
+    "[download] /bins/mt.arm7 -> 65692 bytes",
+    "[download] /bins/mt.mips -> 65692 bytes",
+    "[download] /bins/mt.x86 -> 65692 bytes",
+    "[download] /bins/mt.arm7 -> 65692 bytes",
+    "[download] /bins/mt.mips -> 65692 bytes"
+  ]
+}

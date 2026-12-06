@@ -1,0 +1,212 @@
+{
+  "accuracy": 0.9998495154397159,
+  "precision_macro": 0.9383731602025902,
+  "recall_macro": 0.9994956690563523,
+  "f1_macro": 0.9633398927576018,
+  "precision_weighted": 0.9998865178943263,
+  "recall_weighted": 0.9998495154397159,
+  "f1_weighted": 0.9998604042373433,
+  "per_class": {
+    "Attack": {
+      "precision": 1.0,
+      "recall": 0.9992435703479576,
+      "f1": 0.9996216420734014,
+      "support": 1322
+    },
+    "Benign": {
+      "precision": 0.9995581087052585,
+      "recall": 0.9982347749338041,
+      "f1": 0.9988960035327887,
+      "support": 2266
+    },
+    "C&C": {
+      "precision": 0.6923076923076923,
+      "recall": 1.0,
+      "f1": 0.8181818181818182,
+      "support": 9
+    },
+    "FileDownload": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+    },
+    "PortScan": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 29621
+    }
+  },
+  "confusion_matrix": [
+    [
+      1321,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2262,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      9,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      8,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      29621
+    ]
+  ],
+  "labels": [
+    "Attack",
+    "Benign",
+    "C&C",
+    "FileDownload",
+    "PortScan"
+  ],
+  "binary": {
+    "detection_rate": 0.999967700258398,
+    "false_positive_rate": 0.00176522506619594,
+    "precision": 0.9998708135516584,
+    "roc_auc": 0.9998615216285683,
+    "tp": 30959,
+    "fp": 4,
+    "tn": 2262,
+    "fn": 1
+  },
+  "num_test_flows": 33226,
+  "metadata": {
+    "data_source": "IoT-23 + Digital Twin",
+    "split": "random",
+    "n_train": 132903,
+    "n_test": 33226,
+    "classes": [
+      "Attack",
+      "Benign",
+      "C&C",
+      "FileDownload",
+      "PortScan"
+    ],
+    "seed": 42
+  },
+  "feature_importance": [
+    {
+      "feature": "resp_ip_bytes",
+      "importance": 0.061775888935535234,
+      "description": "IP-layer bytes received"
+    },
+    {
+      "feature": "log_resp_bytes",
+      "importance": 0.061517952567114814,
+      "description": "Bytes received (log-scaled)"
+    },
+    {
+      "feature": "bytes_per_pkt",
+      "importance": 0.05608230543726744,
+      "description": "Average bytes per packet"
+    },
+    {
+      "feature": "port_ssh",
+      "importance": 0.053822179155688626,
+      "description": "Destination is SSH 22"
+    },
+    {
+      "feature": "port_http",
+      "importance": 0.05354210309502167,
+      "description": "Destination is HTTP 80/8080"
+    },
+    {
+      "feature": "resp_bytes",
+      "importance": 0.044225434803415835,
+      "description": "Bytes received by the device"
+    },
+    {
+      "feature": "resp_pkts",
+      "importance": 0.04236215239219108,
+      "description": "Packets received by the device"
+    },
+    {
+      "feature": "log_resp_pkts",
+      "importance": 0.03983821174937687,
+      "description": "Packets received (log-scaled)"
+    },
+    {
+      "feature": "svc_http",
+      "importance": 0.03710943272494584,
+      "description": "svc http"
+    },
+    {
+      "feature": "hist_len",
+      "importance": 0.03665029522927005,
+      "description": "Length of TCP state history"
+    },
+    {
+      "feature": "orig_bytes",
+      "importance": 0.0363543588262773,
+      "description": "Bytes sent by the device"
+    },
+    {
+      "feature": "state_S0",
+      "importance": 0.03472807915061779,
+      "description": "SYN sent, never answered"
+    },
+    {
+      "feature": "svc_ssh",
+      "importance": 0.031714572215775914,
+      "description": "svc ssh"
+    },
+    {
+      "feature": "orig_pkts",
+      "importance": 0.03129776116782854,
+      "description": "Packets sent by the device"
+    },
+    {
+      "feature": "svc_irc",
+      "importance": 0.03005852438368365,
+      "description": "svc irc"
+    },
+    {
+      "feature": "port_registered",
+      "importance": 0.02779683668952683,
+      "description": "Destination port 1024\u201349151"
+    },
+    {
+      "feature": "log_orig_pkts",
+      "importance": 0.025236667914680315,
+      "description": "Packets sent (log-scaled)"
+    },
+    {
+      "feature": "orig_ip_bytes",
+      "importance": 0.024883830127054547,
+      "description": "IP-layer bytes sent"
+    },
+    {
+      "feature": "hist_fin",
+      "importance": 0.024028499229442342,
+      "description": "Number of FIN packets"
+    },
+    {
+      "feature": "log_orig_bytes",
+      "importance": 0.02391101655397016,
+      "description": "Bytes sent (log-scaled)"
+    }
+  ]
+}

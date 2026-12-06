@@ -1,0 +1,312 @@
+{
+  "n_runs": 18,
+  "samples": [
+    "mt_beacon",
+    "mt_benign_poller",
+    "mt_download",
+    "mt_modbus_attack",
+    "mt_multistage",
+    "mt_scan"
+  ],
+  "thresholds": {
+    "static_malware": 0.5260124206542969,
+    "capture_malicious": 0.7634516790975943,
+    "flow": 0.6223809153062059,
+    "fusion_suspicious": 0.35,
+    "fusion_malicious": 0.6499999999999999,
+    "static_high": 0.5260124206542969,
+    "dynamic_high": 0.7634516790975943,
+    "weights": [
+      0.5,
+      0.5
+    ]
+  },
+  "static_only": {
+    "detected": 0,
+    "malicious_runs": 10,
+    "false_alarms": 0,
+    "clean_runs": 8,
+    "detection_rate": 0.0,
+    "fpr": 0.0
+  },
+  "dynamic_only": {
+    "detected": 10,
+    "malicious_runs": 10,
+    "false_alarms": 2,
+    "clean_runs": 8,
+    "detection_rate": 1.0,
+    "fpr": 0.25
+  },
+  "fused": {
+    "detected": 10,
+    "malicious_runs": 10,
+    "false_alarms": 0,
+    "clean_runs": 8,
+    "detection_rate": 1.0,
+    "fpr": 0.0
+  },
+  "categories": [
+    {
+      "sample": "mt_beacon",
+      "category": "NOVEL_VARIANT",
+      "runs": 2
+    },
+    {
+      "sample": "mt_benign_poller",
+      "category": "NO_EVIDENCE",
+      "runs": 8
+    },
+    {
+      "sample": "mt_download",
+      "category": "NOVEL_VARIANT",
+      "runs": 2
+    },
+    {
+      "sample": "mt_modbus_attack",
+      "category": "NOVEL_VARIANT",
+      "runs": 2
+    },
+    {
+      "sample": "mt_multistage",
+      "category": "NOVEL_VARIANT",
+      "runs": 2
+    },
+    {
+      "sample": "mt_scan",
+      "category": "NOVEL_VARIANT",
+      "runs": 2
+    }
+  ],
+  "static_per_sample": {
+    "mt_beacon": {
+      "static_score": 3.814697265625e-06,
+      "family": "Benign",
+      "confidence": 0.9999961853027344
+    },
+    "mt_benign_poller": {
+      "static_score": 1.430511474609375e-06,
+      "family": "Benign",
+      "confidence": 0.9999985694885254
+    },
+    "mt_download": {
+      "static_score": 1.1920928955078125e-06,
+      "family": "Benign",
+      "confidence": 0.9999988079071045
+    },
+    "mt_modbus_attack": {
+      "static_score": 1.8358230590820312e-05,
+      "family": "Benign",
+      "confidence": 0.9999816417694092
+    },
+    "mt_multistage": {
+      "static_score": 1.919269561767578e-05,
+      "family": "Benign",
+      "confidence": 0.9999808073043823
+    },
+    "mt_scan": {
+      "static_score": 2.86102294921875e-06,
+      "family": "Benign",
+      "confidence": 0.9999971389770508
+    }
+  },
+  "runs": [
+    {
+      "run_id": "20261206-195212-mt_scan",
+      "sample": "mt_scan",
+      "dynamic_score": 0.9947752075545818,
+      "malicious": true,
+      "static_score": 2.86102294921875e-06,
+      "static_family": "Benign",
+      "fused_score": 0.4973890342887655,
+      "verdict": "SUSPICIOUS",
+      "category": "NOVEL_VARIANT"
+    },
+    {
+      "run_id": "20261206-195252-mt_scan",
+      "sample": "mt_scan",
+      "dynamic_score": 0.9947752075545819,
+      "malicious": true,
+      "static_score": 2.86102294921875e-06,
+      "static_family": "Benign",
+      "fused_score": 0.4973890342887656,
+      "verdict": "SUSPICIOUS",
+      "category": "NOVEL_VARIANT"
+    },
+    {
+      "run_id": "20261206-195333-mt_beacon",
+      "sample": "mt_beacon",
+      "dynamic_score": 0.9763843362903881,
+      "malicious": true,
+      "static_score": 3.814697265625e-06,
+      "static_family": "Benign",
+      "fused_score": 0.4881940754938269,
+      "verdict": "SUSPICIOUS",
+      "category": "NOVEL_VARIANT"
+    },
+    {
+      "run_id": "20261206-195415-mt_beacon",
+      "sample": "mt_beacon",
+      "dynamic_score": 0.9964198810525031,
+      "malicious": true,
+      "static_score": 3.814697265625e-06,
+      "static_family": "Benign",
+      "fused_score": 0.4982118478748844,
+      "verdict": "SUSPICIOUS",
+      "category": "NOVEL_VARIANT"
+    },
+    {
+      "run_id": "20261206-195457-mt_download",
+      "sample": "mt_download",
+      "dynamic_score": 0.9965622531464862,
+      "malicious": true,
+      "static_score": 1.1920928955078125e-06,
+      "static_family": "Benign",
+      "fused_score": 0.49828172261969084,
+      "verdict": "SUSPICIOUS",
+      "category": "NOVEL_VARIANT"
+    },
+    {
+      "run_id": "20261206-195539-mt_download",
+      "sample": "mt_download",
+      "dynamic_score": 0.9998579201313208,
+      "malicious": true,
+      "static_score": 1.1920928955078125e-06,
+      "static_family": "Benign",
+      "fused_score": 0.49992955611210815,
+      "verdict": "SUSPICIOUS",
+      "category": "NOVEL_VARIANT"
+    },
+    {
+      "run_id": "20261206-195620-mt_modbus_attack",
+      "sample": "mt_modbus_attack",
+      "dynamic_score": 0.9943523537630407,
+      "malicious": true,
+      "static_score": 1.8358230590820312e-05,
+      "static_family": "Benign",
+      "fused_score": 0.49718535599681574,
+      "verdict": "SUSPICIOUS",
+      "category": "NOVEL_VARIANT"
+    },
+    {
+      "run_id": "20261206-195710-mt_modbus_attack",
+      "sample": "mt_modbus_attack",
+      "dynamic_score": 0.9943523537630408,
+      "malicious": true,
+      "static_score": 1.8358230590820312e-05,
+      "static_family": "Benign",
+      "fused_score": 0.4971853559968158,
+      "verdict": "SUSPICIOUS",
+      "category": "NOVEL_VARIANT"
+    },
+    {
+      "run_id": "20261206-195801-mt_multistage",
+      "sample": "mt_multistage",
+      "dynamic_score": 0.999912461172913,
+      "malicious": true,
+      "static_score": 1.919269561767578e-05,
+      "static_family": "Benign",
+      "fused_score": 0.49996582693426533,
+      "verdict": "SUSPICIOUS",
+      "category": "NOVEL_VARIANT"
+    },
+    {
+      "run_id": "20261206-195842-mt_multistage",
+      "sample": "mt_multistage",
+      "dynamic_score": 0.9999117578603014,
+      "malicious": true,
+      "static_score": 1.919269561767578e-05,
+      "static_family": "Benign",
+      "fused_score": 0.49996547527795954,
+      "verdict": "SUSPICIOUS",
+      "category": "NOVEL_VARIANT"
+    },
+    {
+      "run_id": "20261206-195927-mt_benign_poller",
+      "sample": "mt_benign_poller",
+      "dynamic_score": 0.40062248775388143,
+      "malicious": false,
+      "static_score": 1.430511474609375e-06,
+      "static_family": "Benign",
+      "fused_score": 0.20031195913267802,
+      "verdict": "BENIGN",
+      "category": "NO_EVIDENCE"
+    },
+    {
+      "run_id": "20261206-200007-mt_benign_poller",
+      "sample": "mt_benign_poller",
+      "dynamic_score": 0.40062248775388143,
+      "malicious": false,
+      "static_score": 1.430511474609375e-06,
+      "static_family": "Benign",
+      "fused_score": 0.20031195913267802,
+      "verdict": "BENIGN",
+      "category": "NO_EVIDENCE"
+    },
+    {
+      "run_id": "20261206-200046-mt_benign_poller",
+      "sample": "mt_benign_poller",
+      "dynamic_score": 0.6631864798616878,
+      "malicious": false,
+      "static_score": 1.430511474609375e-06,
+      "static_family": "Benign",
+      "fused_score": 0.3315939551865812,
+      "verdict": "BENIGN",
+      "category": "NO_EVIDENCE"
+    },
+    {
+      "run_id": "20261206-200125-mt_benign_poller",
+      "sample": "mt_benign_poller",
+      "dynamic_score": 0.40062248775388143,
+      "malicious": false,
+      "static_score": 1.430511474609375e-06,
+      "static_family": "Benign",
+      "fused_score": 0.20031195913267802,
+      "verdict": "BENIGN",
+      "category": "NO_EVIDENCE"
+    },
+    {
+      "run_id": "20261206-200205-mt_benign_poller",
+      "sample": "mt_benign_poller",
+      "dynamic_score": 0.40062248775388143,
+      "malicious": false,
+      "static_score": 1.430511474609375e-06,
+      "static_family": "Benign",
+      "fused_score": 0.20031195913267802,
+      "verdict": "BENIGN",
+      "category": "NO_EVIDENCE"
+    },
+    {
+      "run_id": "20261206-200244-mt_benign_poller",
+      "sample": "mt_benign_poller",
+      "dynamic_score": 0.6631864798616878,
+      "malicious": false,
+      "static_score": 1.430511474609375e-06,
+      "static_family": "Benign",
+      "fused_score": 0.3315939551865812,
+      "verdict": "BENIGN",
+      "category": "NO_EVIDENCE"
+    },
+    {
+      "run_id": "20261206-200323-mt_benign_poller",
+      "sample": "mt_benign_poller",
+      "dynamic_score": 0.4715619931902241,
+      "malicious": false,
+      "static_score": 1.430511474609375e-06,
+      "static_family": "Benign",
+      "fused_score": 0.23578171185084937,
+      "verdict": "BENIGN",
+      "category": "NO_EVIDENCE"
+    },
+    {
+      "run_id": "20261206-200404-mt_benign_poller",
+      "sample": "mt_benign_poller",
+      "dynamic_score": 0.40062248775388143,
+      "malicious": false,
+      "static_score": 1.430511474609375e-06,
+      "static_family": "Benign",
+      "fused_score": 0.20031195913267802,
+      "verdict": "BENIGN",
+      "category": "NO_EVIDENCE"
+    }
+  ]
+}

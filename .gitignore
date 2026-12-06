@@ -31,3 +31,5 @@ data/*_unused/
 data/twin_runs/
 twin/samples/bin/
 data/processed/experiments/split_cache.npz
+
+results/**/split_cache.npz

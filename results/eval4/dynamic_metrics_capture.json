@@ -1,0 +1,216 @@
+{
+  "accuracy": 1.0,
+  "precision_macro": 1.0,
+  "recall_macro": 1.0,
+  "f1_macro": 1.0,
+  "precision_weighted": 1.0,
+  "recall_weighted": 1.0,
+  "f1_weighted": 1.0,
+  "per_class": {
+    "Attack": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 61
+    },
+    "Benign": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 34
+    },
+    "C&C": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 13
+    },
+    "FileDownload": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "PortScan": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 237
+    }
+  },
+  "confusion_matrix": [
+    [
+      61,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      34,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      13,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      237
+    ]
+  ],
+  "labels": [
+    "Attack",
+    "Benign",
+    "C&C",
+    "FileDownload",
+    "PortScan"
+  ],
+  "binary": {
+    "detection_rate": 1.0,
+    "false_positive_rate": 0.0,
+    "precision": 1.0,
+    "roc_auc": 1.0,
+    "tp": 313,
+    "fp": 0,
+    "tn": 34,
+    "fn": 0
+  },
+  "num_test_flows": 347,
+  "metadata": {
+    "data_source": "IoT-23 + Digital Twin",
+    "split": "capture",
+    "n_train": 165782,
+    "n_test": 347,
+    "classes": [
+      "Attack",
+      "Benign",
+      "C&C",
+      "FileDownload",
+      "PortScan"
+    ],
+    "seed": 42,
+    "test_captures": [
+      "20261206-195415-mt_beacon",
+      "20261206-195842-mt_multistage"
+    ]
+  },
+  "feature_importance": [
+    {
+      "feature": "resp_ip_bytes",
+      "importance": 0.07116795063849746,
+      "description": "IP-layer bytes received"
+    },
+    {
+      "feature": "port_http",
+      "importance": 0.06830657585134585,
+      "description": "Destination is HTTP 80/8080"
+    },
+    {
+      "feature": "port_ssh",
+      "importance": 0.05722549746829248,
+      "description": "Destination is SSH 22"
+    },
+    {
+      "feature": "log_resp_bytes",
+      "importance": 0.05331937725072395,
+      "description": "Bytes received (log-scaled)"
+    },
+    {
+      "feature": "bytes_per_pkt",
+      "importance": 0.05152020032316378,
+      "description": "Average bytes per packet"
+    },
+    {
+      "feature": "resp_pkts",
+      "importance": 0.04830125410208026,
+      "description": "Packets received by the device"
+    },
+    {
+      "feature": "resp_bytes",
+      "importance": 0.04772287507096168,
+      "description": "Bytes received by the device"
+    },
+    {
+      "feature": "svc_http",
+      "importance": 0.0370744918243273,
+      "description": "svc http"
+    },
+    {
+      "feature": "log_resp_pkts",
+      "importance": 0.03604424138858758,
+      "description": "Packets received (log-scaled)"
+    },
+    {
+      "feature": "svc_ssh",
+      "importance": 0.03285196330174249,
+      "description": "svc ssh"
+    },
+    {
+      "feature": "orig_pkts",
+      "importance": 0.03166119700991721,
+      "description": "Packets sent by the device"
+    },
+    {
+      "feature": "state_S0",
+      "importance": 0.02871168318636914,
+      "description": "SYN sent, never answered"
+    },
+    {
+      "feature": "hist_fin",
+      "importance": 0.02820182622196579,
+      "description": "Number of FIN packets"
+    },
+    {
+      "feature": "log_orig_bytes",
+      "importance": 0.027881311372763194,
+      "description": "Bytes sent (log-scaled)"
+    },
+    {
+      "feature": "hist_len",
+      "importance": 0.02760215685055569,
+      "description": "Length of TCP state history"
+    },
+    {
+      "feature": "log_orig_pkts",
+      "importance": 0.026993881024000597,
+      "description": "Packets sent (log-scaled)"
+    },
+    {
+      "feature": "orig_ip_bytes",
+      "importance": 0.02621333473023743,
+      "description": "IP-layer bytes sent"
+    },
+    {
+      "feature": "orig_bytes",
+      "importance": 0.02387919955913746,
+      "description": "Bytes sent by the device"
+    },
+    {
+      "feature": "duration",
+      "importance": 0.023757484198055585,
+      "description": "Connection duration (s)"
+    },
+    {
+      "feature": "hist_syn",
+      "importance": 0.022931951192534713,
+      "description": "Number of SYN packets"
+    }
+  ]
+}

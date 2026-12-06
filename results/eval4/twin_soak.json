@@ -1,0 +1,17 @@
+{
+  "hours": 1.5,
+  "checks": 90,
+  "failed_checks": 0,
+  "container_restarts": {
+    "maltwin-hmi-1": 0,
+    "maltwin-sensor1-1": 0,
+    "maltwin-historian-1": 0,
+    "maltwin-sensor2-1": 0,
+    "maltwin-plc-1": 0,
+    "maltwin-sensor3-1": 0,
+    "maltwin-broker-1": 0,
+    "maltwin-c2-1": 0,
+    "maltwin-devices-1": 0
+  },
+  "result": "PASS"
+}
