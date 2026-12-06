@@ -212,8 +212,8 @@ def train_cnn(Xtr, ytr, Xva, yva, n_classes: int, strategy: str = 'oversample',
     if strategy in ('smote', 'smote_struct'):
         Xtr, ytr = smote_images(Xtr, ytr, smote_target, seed=seed)
     counts = np.bincount(ytr, minlength=n_classes).astype(np.float64)
-    Xt, yt = to_tensor(Xtr), torch.from_numpy(ytr)
-    Xv, yv = to_tensor(Xva), torch.from_numpy(yva)
+    Xt, yt = to_tensor(Xtr), torch.from_numpy(np.asarray(ytr, dtype=np.int64))
+    Xv, yv = to_tensor(Xva), torch.from_numpy(np.asarray(yva, dtype=np.int64))
 
     model = (model_fn() if model_fn else MalTwinCNN(n_classes)).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
