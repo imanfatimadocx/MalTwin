@@ -24,43 +24,21 @@ import config
 # ── Individual module checks ──────────────────────────────────────────────────
 
 def _check_module1_digital_twin() -> dict:
-    """M1: Check if Docker is reachable on the host."""
+    """M1: Docker reachable, twin image built, plant running?"""
     try:
-        import subprocess
-        result = subprocess.run(
-            ['docker', 'info'],
-            capture_output=True,
-            timeout=2,
-        )
-        if result.returncode == 0:
-            return {
-                'status': 'inactive',
-                'detail': 'Docker available but Digital Twin not deployed',
-                'emoji':  '⚠️',
-            }
-        return {
-            'status': 'inactive',
-            'detail': 'Docker not running — Digital Twin unavailable',
-            'emoji':  '⚠️',
-        }
-    except FileNotFoundError:
-        return {
-            'status': 'inactive',
-            'detail': 'Docker not installed — Digital Twin deferred',
-            'emoji':  '⚠️',
-        }
-    except subprocess.TimeoutExpired:
-        return {
-            'status': 'error',
-            'detail': 'Digital Twin check timed out (>2s)',
-            'emoji':  '🔴',
-        }
+        from modules.twin import controller as tw
+        ok, detail = tw.docker_status()
+        if not ok:
+            return {'status': 'inactive', 'detail': f'{detail} — Digital Twin unavailable', 'emoji': '⚠️'}
+        if tw.is_running():
+            return {'status': 'active', 'detail': 'Digital Twin running (plant nodes up)', 'emoji': '✅'}
+        if tw.image_exists(config.TWIN_IMAGE):
+            return {'status': 'active', 'detail': 'Digital Twin ready — start it on the Digital Twin page',
+                    'emoji': '✅'}
+        return {'status': 'inactive', 'detail': 'Docker ready — build the twin: python scripts/twin.py build',
+                'emoji': '⚠️'}
     except Exception as e:
-        return {
-            'status': 'inactive',
-            'detail': f'Digital Twin check failed: {e}',
-            'emoji':  '⚠️',
-        }
+        return {'status': 'inactive', 'detail': f'Digital Twin check failed: {e}', 'emoji': '⚠️'}
 
 
 def _check_module2_binary_to_image() -> dict:
