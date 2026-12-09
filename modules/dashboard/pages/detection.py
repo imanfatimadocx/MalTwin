@@ -12,7 +12,7 @@ import config
 from modules.detection.inference import predict_single
 from modules.dashboard.db import log_detection_event
 from modules.dashboard import state
-from modules.dashboard.theme import mono
+from modules.dashboard.theme import mono, image_full_width
 
 
 def render():
@@ -165,22 +165,20 @@ def _render_heatmap() -> None:
 
     with col_overlay:
         st.markdown("**Heatmap Overlay** — warm regions drove the prediction")
-        st.image(
+        image_full_width(
             heatmap_data['overlay_png'],
             caption=(
                 f"Grad-CAM overlay for predicted class: "
                 f"{result['predicted_family']} "
                 f"({result['confidence']*100:.1f}% confidence)"
             ),
-            use_container_width=True,
         )
 
     with col_heatmap:
         st.markdown("**Raw Attribution Map** — with colorbar")
-        st.image(
+        image_full_width(
             heatmap_data['heatmap_only_png'],
             caption="Jet colormap: red = high attribution, blue = low attribution",
-            use_container_width=True,
         )
 
     # Interpretation text (SRS M7 FE-3)
