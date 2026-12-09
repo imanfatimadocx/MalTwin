@@ -1,0 +1,87 @@
+# MalTwin Digital Twin — a small simulated industrial plant on an isolated
+# Docker network. Start/stop it from the dashboard (Digital Twin page) or with
+#   python scripts/twin.py up | down | status
+#
+# Isolation (SRS SEC-2): the network is `internal: true`, so containers have
+# no route to the host network or the internet. Samples run in a separate,
+# locked-down sandbox container started per run (see modules/twin/controller.py).
+name: maltwin
+
+x-node: &node
+  image: maltwin-twin-node:latest
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  cap_add: [NET_BIND_SERVICE]
+  mem_limit: 128m
+  pids_limit: 64
+  logging:
+    driver: json-file
+    options: {max-size: "2m", max-file: "2"}
+
+services:
+  broker:
+    <<: *node
+    build:
+      context: .
+      target: node
+      args:
+        BUILD_BASE: ${MT_BUILD_BASE:-debian:bookworm-slim}
+        NODE_BASE: ${MT_NODE_BASE:-python:3.11-slim}
+        INSTALL_PKGS: ${MT_INSTALL_PKGS:-1}
+    command: ["python3", "node.py", "broker"]
+    networks: {iiot: {ipv4_address: 172.30.0.10}}
+  plc:
+    <<: *node
+    command: ["python3", "node.py", "plc"]
+    networks: {iiot: {ipv4_address: 172.30.0.20}}
+    depends_on: [broker]
+  hmi:
+    <<: *node
+    command: ["python3", "node.py", "hmi"]
+    networks: {iiot: {ipv4_address: 172.30.0.30}}
+    depends_on: [plc, broker]
+  sensor1:
+    <<: *node
+    command: ["python3", "node.py", "sensor"]
+    environment: {MT_SENSOR_ID: "temp-1", MT_NODE: "sensor1"}
+    networks: {iiot: {ipv4_address: 172.30.0.41}}
+    depends_on: [broker]
+  sensor2:
+    <<: *node
+    command: ["python3", "node.py", "sensor"]
+    environment: {MT_SENSOR_ID: "temp-2", MT_NODE: "sensor2"}
+    networks: {iiot: {ipv4_address: 172.30.0.42}}
+    depends_on: [broker]
+  sensor3:
+    <<: *node
+    command: ["python3", "node.py", "sensor"]
+    environment: {MT_SENSOR_ID: "pressure-1", MT_NODE: "sensor3"}
+    networks: {iiot: {ipv4_address: 172.30.0.43}}
+    depends_on: [broker]
+  historian:
+    <<: *node
+    command: ["python3", "node.py", "historian"]
+    networks: {iiot: {ipv4_address: 172.30.0.50}}
+    depends_on: [broker]
+  c2:
+    <<: *node
+    command: ["python3", "node.py", "c2"]
+    networks: {iiot: {ipv4_address: 172.30.0.66}}
+  devices:
+    <<: *node
+    command: ["python3", "node.py", "devices"]
+    cap_add: [NET_BIND_SERVICE, NET_ADMIN]
+    networks: {iiot: {ipv4_address: 172.30.0.140}}
+
+networks:
+  iiot:
+    name: maltwin_iiot
+    internal: true
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: mt-br0
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+          gateway: 172.30.0.1

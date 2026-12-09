@@ -127,6 +127,12 @@ def confidence_bar_html(confidence: float, family: str) -> str:
 def kpi_card(label: str, value: str, sub: str = '', accent: bool = False) -> str:
     """Return HTML for a KPI metric card."""
     value_color = COLORS['accent'] if accent else COLORS['text_primary']
+    # Built separately: a backslash inside an f-string expression is a
+    # SyntaxError before Python 3.12.
+    sub_html = (
+        '<div style="font-family:\'DM Sans\',sans-serif;font-size:12px;'
+        f'color:{COLORS["text_secondary"]};margin-top:4px;">{sub}</div>'
+    ) if sub else ''
     return f"""
     <div style="background:{COLORS['bg_secondary']};border:1px solid {COLORS['border']};
                 border-radius:6px;padding:16px 20px;height:100%;">
@@ -135,7 +141,7 @@ def kpi_card(label: str, value: str, sub: str = '', accent: bool = False) -> str
                   color:{COLORS['text_secondary']};margin-bottom:8px;">{label}</div>
       <div style="font-family:'JetBrains Mono',monospace;font-size:28px;
                   font-weight:700;color:{value_color};line-height:1;">{value}</div>
-      {f'<div style="font-family:\'DM Sans\',sans-serif;font-size:12px;color:{COLORS["text_secondary"]};margin-top:4px;">{sub}</div>' if sub else ''}
+      {sub_html}
     </div>
     """
 
@@ -519,9 +525,25 @@ def apply_chart_theme(fig, title: str = '') -> None:
         paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor=COLORS['bg_secondary'],
         font=dict(family='DM Sans, sans-serif', size=12, color=COLORS['text_primary']),
-        title=dict(text=title, font=dict(size=13, color=COLORS['text_secondary'])) if title else None,
+        title=dict(text=title or '', font=dict(size=13, color=COLORS['text_secondary'])),
         margin=dict(l=48, r=24, t=36 if title else 16, b=40),
         xaxis=dict(gridcolor=COLORS['border'], linecolor=COLORS['border'], tickfont=dict(size=11)),
         yaxis=dict(gridcolor=COLORS['border'], linecolor=COLORS['border'], tickfont=dict(size=11)),
         legend=dict(font=dict(size=11)),
     )
+
+
+def image_full_width(image, **kwargs) -> None:
+    """
+    st.image stretched to the column width on any Streamlit version.
+    Streamlit ≤1.39 uses `use_column_width`; ≥1.40 uses `use_container_width`
+    and newer releases removed `use_column_width` entirely.
+    """
+    import inspect
+    params = inspect.signature(st.image).parameters
+    if 'use_container_width' in params:
+        st.image(image, use_container_width=True, **kwargs)
+    elif 'use_column_width' in params:
+        st.image(image, use_column_width=True, **kwargs)
+    else:
+        st.image(image, **kwargs)

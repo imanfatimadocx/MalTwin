@@ -1,0 +1,37 @@
+{
+  "run_id": "20261206-200323-mt_benign_poller",
+  "sample": "mt_benign_poller",
+  "sha256": "0b971f1cd677c22e18f3f57b5367401b56d6e4b31580269a7ffc46ba92e088df",
+  "run_dir": "E:\\MalTwin\\MalTwin\\data\\twin_runs\\20261206-200323-mt_benign_poller",
+  "conn_log": "E:\\MalTwin\\MalTwin\\data\\twin_runs\\20261206-200323-mt_benign_poller\\conn.log",
+  "labelled_log": "E:\\MalTwin\\MalTwin\\data\\twin_runs\\20261206-200323-mt_benign_poller\\conn.log.labeled",
+  "flows": 22,
+  "sandbox_flows": 4,
+  "label_counts": {
+    "benign / -": 22
+  },
+  "converter": "zeek",
+  "capture_mode": "bridge",
+  "started": "2026-12-06T20:03:24+00:00",
+  "duration_s": 36.5,
+  "sandbox_output": [
+    "[poller] read 4 registers",
+    "[poller] historian status ok",
+    "[poller] read 4 registers",
+    "[poller] read 4 registers",
+    "[poller] read 4 registers",
+    "[poller] read 4 registers",
+    "[poller] read 4 registers",
+    "[poller] historian status ok",
+    "[poller] read 4 registers",
+    "[poller] read 4 registers",
+    "[poller] read 4 registers",
+    "[poller] read 4 registers",
+    "[poller] read 4 registers",
+    "[poller] historian status ok",
+    "[poller] read 4 registers",
+    "[poller] read 4 registers",
+    "[poller] read 4 registers",
+    "[poller] read 4 registers"
+  ]
+}

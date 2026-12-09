@@ -1,0 +1,15 @@
+{
+  "static_malware_threshold": 0.5260124206542969,
+  "confidence_green": 0.8,
+  "confidence_amber": 0.5,
+  "dynamic_flow_threshold": 0.6223809153062059,
+  "dynamic_capture_malicious": 0.7634516790975943,
+  "fusion_static_weight": 0.5,
+  "fusion_dynamic_weight": 0.5,
+  "fusion_suspicious": 0.35,
+  "fusion_malicious": 0.6499999999999999,
+  "fusion_static_high": 0.5260124206542969,
+  "fusion_dynamic_high": 0.7634516790975943,
+  "source": "scripts/exp_thresholds.py",
+  "policy": "max_f1"
+}

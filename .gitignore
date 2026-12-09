@@ -14,3 +14,22 @@ reports/
 .DS_Store
 venv/
 .venv/
+data/iot23/
+models/dynamic_model.joblib
+models/openset/
+data/processed/*.joblib
+docs/rtm_results.json
+
+# Local working files (never commit)
+*.zip
+models/*.pt
+data/*_unused/
+.vscode/
+
+# Digital Twin: raw captures and per-run folders stay local; the compiled
+# emulator binaries are rebuilt from twin/emulators by `scripts/twin.py build`
+data/twin_runs/
+twin/samples/bin/
+data/processed/experiments/split_cache.npz
+
+results/**/split_cache.npz

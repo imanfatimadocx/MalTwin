@@ -7,7 +7,7 @@ SRS refs: FR1.1, FR1.2, FR1.4
 import streamlit as st
 import plotly.graph_objects as go
 import pandas as pd
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from collections import defaultdict
 
 import config
@@ -42,11 +42,11 @@ def render():
     col_left, col_right = st.columns([2, 1])
 
     with col_left:
-        section_header("Detection Activity", "Last 7 days")
+        section_header("Detection activity", "Last 7 days")
         _render_activity_chart(config.DB_PATH)
 
     with col_right:
-        st.subheader("System Resources")
+        section_header("System resources", "This machine, live")
         from modules.dashboard.health import get_system_stats
         stats = get_system_stats()
 
@@ -65,17 +65,17 @@ def render():
     st.markdown("---")
 
     # ── Quick recent feed (always visible — SRS FR1.4) ───────────────────────
-    section_header("Recent Detections")
+    section_header("Recent detections")
     _render_recent_feed_baseline()
 
     # ── Full filterable history ───────────────────────────────────────────────
-    with st.expander("📋 Full Detection History (filter & export)", expanded=False):
+    with st.expander("Full detection history (filter and export)", expanded=False):
         _render_history_section()
 
     st.markdown("---")
 
     # ── Module Status Table ───────────────────────────────────────────────────
-    section_header("Module Status")
+    section_header("Module status")
     _render_module_status()
 
 
@@ -85,7 +85,7 @@ def _render_activity_chart(db_path):
     events = get_events_by_date_range(db_path, days_back=7)
 
     # Build date → count mapping for last 7 days
-    today = datetime.utcnow().date()
+    today = datetime.now(timezone.utc).replace(tzinfo=None).date()
     date_counts: dict = defaultdict(int)
     for i in range(7):
         day = today - timedelta(days=6 - i)
@@ -135,7 +135,7 @@ def _render_module_status() -> None:
         {
             'ID':     s['id'],
             'Module': s['name'],
-            'Status': f"{s['emoji']} {s['status'].capitalize()}",
+            'Status': s['status'].capitalize(),
             'Detail': s['detail'],
         }
         for s in statuses
@@ -145,9 +145,9 @@ def _render_module_status() -> None:
 
     # Color-code the Status column
     def _color_status(val: str) -> str:
-        if '✅' in val:
+        if val == 'Active':
             return 'color: #3cb371; font-weight: bold'
-        if '⚠️' in val:
+        if val == 'Inactive':
             return 'color: #e6a21e; font-weight: bold'
         return 'color: #d23232; font-weight: bold'
 
@@ -160,15 +160,11 @@ def _render_module_status() -> None:
     n_error    = sum(1 for s in statuses if s['status'] == 'error')
 
     col1, col2, col3 = st.columns(3)
-    col1.metric("✅ Active",   n_active)
-    col2.metric("⚠️ Inactive", n_inactive)
-    col3.metric("🔴 Error",    n_error)
+    col1.metric("Active",   n_active)
+    col2.metric("Inactive", n_inactive)
+    col3.metric("Error",    n_error)
 
-    st.caption(
-        "Status refreshes every 30 seconds automatically. "
-        "(SRS FR1.1 specifies 5s; 30s is used to avoid excessive filesystem I/O — "
-        "functionally equivalent for research use.)"
-    )
+    st.caption("Status refreshes every 30 seconds.")
 
 
 def _render_recent_feed_baseline() -> None:
@@ -200,7 +196,10 @@ def _render_history_section() -> None:
     from modules.dashboard.db import get_filtered_events, get_family_list
 
     # ── Filter controls ───────────────────────────────────────────────────────
-    with st.expander("🔍 Filter & Sort", expanded=False):
+    # A bordered container, not an expander: this section is already inside the
+    # "Full Detection History" expander, and Streamlit < 1.40 forbids nesting them.
+    st.caption("Filter and sort")
+    with st.container(border=True):
         col_f1, col_f2, col_f3, col_f4 = st.columns(4)
 
         with col_f1:
@@ -309,7 +308,7 @@ def _render_history_section() -> None:
     # ── CSV export ────────────────────────────────────────────────────────────
     csv_bytes = display_df.to_csv(index=False).encode('utf-8')
     st.download_button(
-        label="📥 Export to CSV",
+        label="Export to CSV",
         data=csv_bytes,
         file_name="maltwin_detection_history.csv",
         mime="text/csv",

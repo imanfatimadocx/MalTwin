@@ -1,0 +1,30 @@
+{
+  "run_id": "20261206-195415-mt_beacon",
+  "sample": "mt_beacon",
+  "sha256": "dd205e85faea99dad31635dd11e5d5c1deeea8eedb17fbfddc93ee13794c00f0",
+  "run_dir": "E:\\MalTwin\\MalTwin\\data\\twin_runs\\20261206-195415-mt_beacon",
+  "conn_log": "E:\\MalTwin\\MalTwin\\data\\twin_runs\\20261206-195415-mt_beacon\\conn.log",
+  "labelled_log": "E:\\MalTwin\\MalTwin\\data\\twin_runs\\20261206-195415-mt_beacon\\conn.log.labeled",
+  "flows": 28,
+  "sandbox_flows": 10,
+  "label_counts": {
+    "Malicious / C&C-HeartBeat": 10,
+    "benign / -": 18
+  },
+  "converter": "zeek",
+  "capture_mode": "bridge",
+  "started": "2026-12-06T19:54:16+00:00",
+  "duration_s": 38.9,
+  "sandbox_output": [
+    "[beacon] 0 -> PONG cmd=idle",
+    "[beacon] 1 -> PONG cmd=idle",
+    "[beacon] 2 -> PONG cmd=idle",
+    "[beacon] 3 -> PONG cmd=idle",
+    "[beacon] 4 -> PONG cmd=idle",
+    "[beacon] 5 -> PONG cmd=idle",
+    "[beacon] 6 -> PONG cmd=idle",
+    "[beacon] 7 -> PONG cmd=idle",
+    "[beacon] 8 -> PONG cmd=idle",
+    "[beacon] 9 -> PONG cmd=idle"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "per_class_fpr": {
+    "Adialer.C": 0.0,
+    "Agent.FYI": 0.0,
+    "Allaple.A": 0.0,
+    "Allaple.L": 0.0006770480704129993,
+    "Alueron.gen!J": 0.0,
+    "Autorun.K": 0.0,
+    "Benign": 0.0007137758743754461,
+    "C2LOP.P": 0.0017709563164108619,
+    "C2LOP.gen!g": 0.0011862396204033216,
+    "Dialplatform.B": 0.0,
+    "Dontovo.A": 0.0,
+    "Fakerean": 0.0,
+    "Instantaccess": 0.0,
+    "Lolyda.AA1": 0.0005938242280285036,
+    "Lolyda.AA2": 0.0,
+    "Lolyda.AA3": 0.0,
+    "Lolyda.AT": 0.000591016548463357,
+    "Malex.gen!J": 0.0,
+    "Obfuscator.AD": 0.0,
+    "Rbot!gen": 0.0,
+    "Skintrim.N": 0.0,
+    "Swizzor.gen!E": 0.0029463759575721863,
+    "Swizzor.gen!I": 0.003537735849056604,
+    "VB.AT": 0.0006042296072507553,
+    "Wintrim.BX": 0.0,
+    "Yuner.A": 0.0
+  },
+  "fpr_macro": 0.00048543084892207816,
+  "balanced_accuracy": 0.9688698656343178,
+  "mcc": 0.985917907002879,
+  "cohen_kappa": 0.9859140230052195,
+  "top3_accuracy": 1.0,
+  "roc_auc_macro": 0.9997726047499307,
+  "roc_auc_weighted": 0.9999120166588749,
+  "per_class_auc": {
+    "Adialer.C": 1.0,
+    "Agent.FYI": 1.0,
+    "Allaple.A": 1.0,
+    "Allaple.L": 1.0,
+    "Alueron.gen!J": 1.0,
+    "Autorun.K": 1.0,
+    "Benign": 0.9999161596592004,
+    "C2LOP.P": 0.9995975099280885,
+    "C2LOP.gen!g": 0.9999209173586397,
+    "Dialplatform.B": 1.0,
+    "Dontovo.A": 0.9999999999999999,
+    "Fakerean": 1.0,
+    "Instantaccess": 1.0,
+    "Lolyda.AA1": 0.9997958729216153,
+    "Lolyda.AA2": 0.9994287406905891,
+    "Lolyda.AA3": 1.0,
+    "Lolyda.AT": 1.0,
+    "Malex.gen!J": 1.0,
+    "Obfuscator.AD": 1.0,
+    "Rbot!gen": 0.9999999999999999,
+    "Skintrim.N": 1.0,
+    "Swizzor.gen!E": 0.9985733337468599,
+    "Swizzor.gen!I": 0.9968749999999998,
+    "VB.AT": 0.9999801891932049,
+    "Wintrim.BX": 0.9999999999999999,
+    "Yuner.A": 1.0
+  },
+  "accuracy": 0.9877622377622378,
+  "precision_macro": 0.9662633981426146,
+  "recall_macro": 0.9688698656343178,
+  "f1_macro": 0.9674154736913757,
+  "precision_weighted": 0.987637414446343,
+  "recall_weighted": 0.9877622377622378,
+  "f1_weighted": 0.9876422604717018,
+  "num_test_samples": 1716,
+  "per_class": {
+    "Adialer.C": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 18
+    },
+    "Agent.FYI": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 17
+    },
+    "Allaple.A": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 442
+    },
+    "Allaple.L": {
+      "precision": 0.9958333333333333,
+      "recall": 1.0,
+      "f1": 0.9979123173277662,
+      "support": 239
+    },
+    "Alueron.gen!J": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 30
+    },
+    "Autorun.K": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 16
+    },
+    "Benign": {
+      "precision": 0.9967948717948718,
+      "recall": 0.9873015873015873,
+      "f1": 0.9920255183413078,
+      "support": 315
+    },
+    "C2LOP.P": {
+      "precision": 0.875,
+      "recall": 0.9545454545454546,
+      "f1": 0.9130434782608695,
+      "support": 22
+    },
+    "C2LOP.gen!g": {
+      "precision": 0.9354838709677419,
+      "recall": 0.9666666666666667,
+      "f1": 0.9508196721311475,
+      "support": 30
+    },
+    "Dialplatform.B": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 26
+    },
+    "Dontovo.A": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    },
+    "Fakerean": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 57
+    },
+    "Instantaccess": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 65
+    },
+    "Lolyda.AA1": {
+      "precision": 0.9696969696969697,
+      "recall": 1.0,
+      "f1": 0.9846153846153847,
+      "support": 32
+    },
+    "Lolyda.AA2": {
+      "precision": 1.0,
+      "recall": 0.9642857142857143,
+      "f1": 0.9818181818181818,
+      "support": 28
+    },
+    "Lolyda.AA3": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 18
+    },
+    "Lolyda.AT": {
+      "precision": 0.96,
+      "recall": 1.0,
+      "f1": 0.9795918367346939,
+      "support": 24
+    },
+    "Malex.gen!J": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    "Obfuscator.AD": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 22
+    },
+    "Rbot!gen": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 23
+    },
+    "Skintrim.N": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 12
+    },
+    "Swizzor.gen!E": {
+      "precision": 0.7222222222222222,
+      "recall": 0.6842105263157895,
+      "f1": 0.7027027027027027,
+      "support": 19
+    },
+    "Swizzor.gen!I": {
+      "precision": 0.6842105263157895,
+      "recall": 0.65,
+      "f1": 0.6666666666666666,
+      "support": 20
+    },
+    "VB.AT": {
+      "precision": 0.9836065573770492,
+      "recall": 0.9836065573770492,
+      "f1": 0.9836065573770492,
+      "support": 61
+    },
+    "Wintrim.BX": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15
+    },
+    "Yuner.A": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 120
+    }
+  }
+}

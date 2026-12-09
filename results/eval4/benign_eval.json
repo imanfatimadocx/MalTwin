@@ -1,0 +1,38 @@
+{
+  "model_has_benign_class": true,
+  "n_files": 300,
+  "false_positives": 8,
+  "false_positive_rate": 0.02666666666666667,
+  "correctly_benign_rate": 0.9733333333333334,
+  "confident_false_positive_rate": {
+    "0.50": 0.02666666666666667,
+    "0.80": 0.0
+  },
+  "mean_confidence": 0.982339009642601,
+  "top_false_families": [
+    [
+      "C2LOP.P",
+      4
+    ],
+    [
+      "C2LOP.gen!g",
+      1
+    ],
+    [
+      "Rbot!gen",
+      1
+    ],
+    [
+      "Wintrim.BX",
+      1
+    ],
+    [
+      "Swizzor.gen!I",
+      1
+    ]
+  ],
+  "sources": [
+    "C:\\Users\\HP\\AppData\\Local\\Programs"
+  ],
+  "skipped_training_files": 7
+}

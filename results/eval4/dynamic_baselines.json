@@ -1,0 +1,190 @@
+{
+  "n_flows": 166129,
+  "behaviours": {
+    "PortScan": 148104,
+    "Benign": 11331,
+    "Attack": 6611,
+    "C&C": 46,
+    "FileDownload": 37
+  },
+  "sources": {
+    "iot23": 162591,
+    "twin": 3538
+  },
+  "splits": {
+    "random": {
+      "test_captures": null,
+      "models": {
+        "Random Forest (ours)": {
+          "accuracy": 0.9998495154397159,
+          "macro_f1": 0.9633398927576018,
+          "detection_rate": 0.999967700258398,
+          "fpr": 0.00176522506619594,
+          "train_seconds": 21.91,
+          "us_per_flow": 11.25,
+          "train_rows": 132903,
+          "roc_auc": 0.9998615216285683
+        },
+        "Decision Tree": {
+          "accuracy": 0.9998495154397159,
+          "macro_f1": 0.9597035863398281,
+          "detection_rate": 0.999967700258398,
+          "fpr": 0.00176522506619594,
+          "train_seconds": 1.91,
+          "us_per_flow": 0.33,
+          "train_rows": 132903,
+          "roc_auc": 0.9995424725922581
+        },
+        "Gradient Boosting (HistGB)": {
+          "accuracy": 0.9998194185276591,
+          "macro_f1": 0.9632200572797757,
+          "detection_rate": 1.0,
+          "fpr": 0.00264783759929391,
+          "train_seconds": 6.99,
+          "us_per_flow": 12.7,
+          "train_rows": 132903,
+          "roc_auc": 0.9999956952683302
+        },
+        "Logistic Regression": {
+          "accuracy": 0.9969602118822609,
+          "macro_f1": 0.9587926103268076,
+          "detection_rate": 0.9969315245478036,
+          "fpr": 0.00264783759929391,
+          "train_seconds": 3.13,
+          "us_per_flow": 0.73,
+          "train_rows": 80000,
+          "roc_auc": 0.9991773971368687
+        },
+        "Linear SVM": {
+          "accuracy": 0.996930114970204,
+          "macro_f1": 0.9505993556638523,
+          "detection_rate": 0.9968023255813954,
+          "fpr": 0.001323918799646955,
+          "train_seconds": 1053.29,
+          "us_per_flow": 1.14,
+          "train_rows": 80000,
+          "roc_auc": 0.9996829465346625
+        },
+        "k-NN (k=5)": {
+          "accuracy": 0.9998194185276591,
+          "macro_f1": 0.9551394833135609,
+          "detection_rate": 0.9999354005167959,
+          "fpr": 0.00176522506619594,
+          "train_seconds": 0.19,
+          "us_per_flow": 371.12,
+          "train_rows": 80000,
+          "roc_auc": 0.9997790546581188
+        },
+        "MLP (64-32)": {
+          "accuracy": 0.9996388370553181,
+          "macro_f1": 0.9420836199407125,
+          "detection_rate": 0.9998385012919897,
+          "fpr": 0.003089143865842895,
+          "train_seconds": 19.7,
+          "us_per_flow": 3.05,
+          "train_rows": 80000,
+          "roc_auc": 0.9999955099653113
+        },
+        "Naive Bayes": {
+          "accuracy": 0.9331547583217962,
+          "macro_f1": 0.5112768144685254,
+          "detection_rate": 1.0,
+          "fpr": 0.969991173874669,
+          "train_seconds": 0.34,
+          "us_per_flow": 5.32,
+          "train_rows": 132903,
+          "roc_auc": 0.6201370429857391
+        }
+      }
+    },
+    "held_out_captures": {
+      "test_captures": [
+        "20261206-195710-mt_modbus_attack",
+        "20261206-200244-mt_benign_poller",
+        "CTU-Honeypot-Capture-4-1"
+      ],
+      "models": {
+        "Random Forest (ours)": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "detection_rate": 1.0,
+          "fpr": 0.0,
+          "train_seconds": 24.94,
+          "us_per_flow": 67.32,
+          "train_rows": 165376,
+          "roc_auc": 1.0
+        },
+        "Decision Tree": {
+          "accuracy": 0.99867197875166,
+          "macro_f1": 0.6663254861821905,
+          "detection_rate": 1.0,
+          "fpr": 0.002044989775051125,
+          "train_seconds": 1.5,
+          "us_per_flow": 0.51,
+          "train_rows": 165376,
+          "roc_auc": 0.9989775051124745
+        },
+        "Gradient Boosting (HistGB)": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "detection_rate": 1.0,
+          "fpr": 0.0,
+          "train_seconds": 20.19,
+          "us_per_flow": 52.84,
+          "train_rows": 165376,
+          "roc_auc": 1.0
+        },
+        "Logistic Regression": {
+          "accuracy": 0.9946879150066401,
+          "macro_f1": 0.4989733059548255,
+          "detection_rate": 1.0,
+          "fpr": 0.0081799591002045,
+          "train_seconds": 5.73,
+          "us_per_flow": 2.19,
+          "train_rows": 80000,
+          "roc_auc": 0.9938650306748466
+        },
+        "Linear SVM": {
+          "accuracy": 0.9907038512616202,
+          "macro_f1": 0.4972543380681266,
+          "detection_rate": 1.0,
+          "fpr": 0.014314928425357873,
+          "train_seconds": 894.43,
+          "us_per_flow": 4.43,
+          "train_rows": 80000,
+          "roc_auc": 0.9938650306748466
+        },
+        "k-NN (k=5)": {
+          "accuracy": 0.9721115537848606,
+          "macro_f1": 0.6471866919891083,
+          "detection_rate": 1.0,
+          "fpr": 0.04294478527607362,
+          "train_seconds": 0.24,
+          "us_per_flow": 330.67,
+          "train_rows": 80000,
+          "roc_auc": 1.0
+        },
+        "MLP (64-32)": {
+          "accuracy": 0.899070385126162,
+          "macro_f1": 0.4789356984478936,
+          "detection_rate": 1.0,
+          "fpr": 0.1554192229038855,
+          "train_seconds": 22.92,
+          "us_per_flow": 4.7,
+          "train_rows": 80000,
+          "roc_auc": 1.0
+        },
+        "Naive Bayes": {
+          "accuracy": 0.4209827357237716,
+          "macro_f1": 0.22802315679686314,
+          "detection_rate": 1.0,
+          "fpr": 0.8916155419222904,
+          "train_seconds": 0.52,
+          "us_per_flow": 2.27,
+          "train_rows": 165376,
+          "roc_auc": 0.5255623721881391
+        }
+      }
+    }
+  }
+}

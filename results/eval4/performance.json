@@ -1,0 +1,66 @@
+{
+  "machine": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "torch": "2.6.0+cpu",
+    "device": "cpu",
+    "cpu_count": 8
+  },
+  "PER-1_convert_1MB": {
+    "mean_s": 8.172000234480947e-05,
+    "max_s": 0.00023520000104326755,
+    "runs": 5
+  },
+  "PER-1_convert_10MB": {
+    "mean_s": 0.00010426000371808187,
+    "max_s": 0.00034360000427113846,
+    "runs": 5
+  },
+  "PER-1_convert_50MB": {
+    "mean_s": 8.584000024711714e-05,
+    "max_s": 0.00022929999977350235,
+    "runs": 5
+  },
+  "model": "trained best_model.pt",
+  "PER-2_inference": {
+    "mean_s": 0.026646799999434735,
+    "max_s": 0.045373300003120676,
+    "runs": 10
+  },
+  "REL-1_inference_max_abs_diff_10_runs": 0.0,
+  "PER-4_gradcam": {
+    "mean_s": 0.43311433999915605,
+    "max_s": 0.7749675000013667,
+    "runs": 5
+  },
+  "PER-4_gradcam_ok": true,
+  "PER-5_reports_pdf_json": {
+    "mean_s": 0.013415880002139603,
+    "max_s": 0.017360600002575666,
+    "runs": 5
+  },
+  "PER-6_sqlite_query_100k": {
+    "mean_s": 0.025081740001041908,
+    "max_s": 0.038647400004265364,
+    "runs": 5
+  },
+  "M9_dynamic_capture_10k_flows": {
+    "mean_s": 0.30173757999873485,
+    "max_s": 0.3242930999986129,
+    "runs": 5
+  },
+  "M10_fusion": {
+    "mean_s": 9.662100062996615e-06,
+    "max_s": 0.0024288999993586913,
+    "runs": 1000
+  },
+  "verdicts": {
+    "PER-1_convert_10MB": "PASS",
+    "PER-1_convert_50MB": "PASS",
+    "PER-2_inference": "PASS",
+    "PER-4_gradcam": "PASS",
+    "PER-5_reports_pdf_json": "PASS",
+    "PER-6_sqlite_query_100k": "PASS",
+    "REL-1": "PASS"
+  }
+}
