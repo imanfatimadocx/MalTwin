@@ -51,7 +51,7 @@ def render():
             key="binary_uploader",
         )
 
-        with st.expander("ℹ️ Uploading ELF binaries (Linux/IIoT malware)", expanded=False):
+        with st.expander("Uploading ELF binaries (Linux/IIoT malware)", expanded=False):
             st.markdown(
                 "ELF binaries from Linux-based IIoT devices (PLCs, routers, embedded systems) "
                 "typically have no file extension. To upload them:\n\n"
@@ -69,12 +69,12 @@ def render():
 
     if state.has_uploaded_file():
         st.success(
-            "✅ File processed successfully. "
+            "File processed successfully. "
             "Navigate to **Malware Detection** in the sidebar to analyze."
         )
         _render_results()
     elif uploaded_file is None:
-        st.info("👆 Upload a binary file, or pick a Malimg test-set sample, to begin.")
+        st.info("Upload a binary file, or pick a Malimg test-set sample, to begin.")
 
 
 @st.cache_data(ttl=600, show_spinner=False)
@@ -283,4 +283,4 @@ def _render_results() -> None:
         apply_chart_theme(fig, title='Pixel Intensity Distribution (256 bins)')
         st.plotly_chart(fig, use_container_width=True)
 
-    st.info("➡️ Navigate to **Malware Detection** in the sidebar to run analysis.")
+    st.info("Next: open **Malware Detection** in the sidebar to run the analysis.")

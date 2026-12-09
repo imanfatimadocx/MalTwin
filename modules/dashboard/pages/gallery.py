@@ -93,7 +93,7 @@ def render():
 
     if not family_names:
         st.info(
-            "📂 Dataset not found. "
+            "Dataset not found. "
             f"The Malimg dataset was not detected at `{config.DATA_DIR}`. "
             "Download it from Kaggle and extract it so that each malware family "
             "has its own subfolder under `data/malimg/`."
@@ -112,7 +112,7 @@ def render():
 
     # ── Controls sidebar ──────────────────────────────────────────────────────
     with st.sidebar:
-        st.markdown("### 🖼️ Gallery Controls")
+        st.markdown("### Gallery controls")
         st.divider()
 
         selected_family = st.selectbox(
@@ -155,7 +155,7 @@ def render():
 
     # ── Selected family detail grid ───────────────────────────────────────────
     total_count = _count_family_images(str(config.DATA_DIR), selected_family)
-    st.subheader(f"📁 {selected_family}")
+    st.subheader(f"{selected_family}")
 
     col_info1, col_info2, col_info3 = st.columns(3)
     col_info1.metric("Total Samples", total_count)

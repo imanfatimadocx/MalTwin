@@ -45,7 +45,7 @@ def render():
     col_btn, col_status = st.columns([1, 3])
     with col_btn:
         run_clicked = st.button(
-            "▶ Run Detection",
+            "Run Detection",
             type="primary",
             use_container_width=True,
             help=(
@@ -184,18 +184,18 @@ def _render_heatmap() -> None:
     # Interpretation text (SRS M7 FE-3)
     st.markdown("**Interpretation:**")
     st.info(
-        "🔴 **Red/warm regions** — byte offsets in these areas of the binary "
+        "**Red/warm regions** — byte offsets in these areas of the binary "
         "were the strongest signals for the predicted classification. "
         "These regions often correspond to code sections with distinctive "
         "structural patterns (entry points, encrypted payloads, PE headers). "
         "\n\n"
-        "🔵 **Blue/cool regions** — these byte regions had low influence "
+        "**Blue/cool regions** — these byte regions had low influence "
         "on the classification decision."
     )
 
     # Export button for heatmap overlay (feeds into M8 PDF report)
     st.download_button(
-        label="📥 Download Heatmap Overlay PNG",
+        label="Download heatmap overlay (PNG)",
         data=heatmap_data['overlay_png'],
         file_name=f"gradcam_{result['predicted_family'].replace('.', '_')}.png",
         mime="image/png",
@@ -221,7 +221,7 @@ def _render_results() -> None:
         ok = (true_family == family)
         st.markdown(
             f"**Ground truth (Malimg test split):** `{true_family}` "
-            + ("— prediction correct ✅" if ok else f"— prediction **wrong** ❌ (predicted `{family}`)")
+            + ("— prediction correct" if ok else f"— prediction **wrong** (predicted `{family}`)")
         )
 
     is_benign = (family == config.BENIGN_CLASS_NAME)
@@ -351,7 +351,7 @@ def _render_results() -> None:
 
     with col_pdf:
         if st.button(
-            "📄 Generate PDF Report",
+            "Generate PDF Report",
             type="secondary",
             use_container_width=True,
             help="Generate a PDF forensic report with MITRE ATT&CK mapping "
@@ -379,7 +379,7 @@ def _render_results() -> None:
                 )
                 meta = st.session_state[state.KEY_FILE_META]
                 st.download_button(
-                    label="📥 Download PDF Report",
+                    label="Download PDF report",
                     data=pdf_bytes,
                     file_name=f"maltwin_report_{meta['sha256'][:8]}.pdf",
                     mime="application/pdf",
@@ -394,7 +394,7 @@ def _render_results() -> None:
         # Log the JSON report when it is actually downloaded (UC-06 postcondition),
         # not on every page render.
         st.download_button(
-            label="📥 Download JSON Report",
+            label="Download JSON report",
             data=json_bytes,
             file_name=f"maltwin_report_{meta['sha256'][:8]}.json",
             mime="application/json",
@@ -412,12 +412,12 @@ def _render_results() -> None:
 
     if state.has_heatmap():
         st.caption(
-            "✅ Grad-CAM heatmap will be embedded in the PDF report. "
+            "The Grad-CAM heatmap will be embedded in the PDF report. "
             "Generate the heatmap above first if you haven't already."
         )
     else:
         st.caption(
-            "💡 Tip: Generate the Grad-CAM heatmap above to embed it in the PDF report."
+            "Tip: generate the Grad-CAM heatmap above to embed it in the PDF report."
         )
 
 

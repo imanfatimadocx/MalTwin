@@ -29,7 +29,12 @@ from modules.training_manager import TrainingJob, TrainingJobState
 _POLL_INTERVAL_S = 2      # seconds between auto-reruns while training
 _MAX_LOG_LINES   = 300    # cap displayed log lines to avoid massive DOM
 _BATCH_SIZE_OPTIONS = [8, 16, 32, 64, 128]
-_OVERSAMPLE_OPTIONS = ['oversample_minority', 'sqrt_inverse', 'uniform']
+_BALANCE_OPTIONS = {
+    'SMOTE (recommended)':             ('smote', 'oversample_minority'),
+    'Oversampling: 1/count':           ('oversample', 'oversample_minority'),
+    'Oversampling: 1/sqrt(count)':     ('oversample', 'sqrt_inverse'),
+    'No balancing':                    ('oversample', 'uniform'),
+}
 _INITIAL_PROGRESS = 0.05
 
 
@@ -54,7 +59,7 @@ def render():
 
     st.markdown("---")
 
-    col_config, col_log = st.columns([1, 2])
+    col_config, col_log = st.columns([1, 1.6], gap="large")
 
     with col_config:
         _render_config_panel()
@@ -70,7 +75,8 @@ def render():
 
 def _render_config_panel() -> None:
     """Hyperparameter widgets + Start/Stop controls."""
-    st.subheader("Configuration")
+    from modules.dashboard.theme import section_header
+    section_header("Configuration", "Settings passed to scripts/train.py")
 
     is_running = state.is_training_running()
 
@@ -111,21 +117,18 @@ def _render_config_panel() -> None:
             disabled=is_running,
             help="Set to 0 if you encounter DataLoader errors on Windows.",
         )
-        oversample = st.selectbox(
-            "Oversampling Strategy",
-            options=_OVERSAMPLE_OPTIONS,
-            index=_OVERSAMPLE_OPTIONS.index(
-                config.OVERSAMPLE_STRATEGY
-                if config.OVERSAMPLE_STRATEGY in _OVERSAMPLE_OPTIONS
-                else 'oversample_minority'
-            ),
+        balance_label = st.selectbox(
+            "Class balancing",
+            options=list(_BALANCE_OPTIONS),
+            index=0,
             disabled=is_running,
             help=(
-                "oversample_minority: weight = 1/count (strongest balancing)\n"
-                "sqrt_inverse: weight = 1/√count (softer)\n"
-                "uniform: no oversampling"
+                "SMOTE adds new images blended from neighbours of the same family; it won the "
+                "comparison of seven strategies and is used by the deployed model. "
+                "Oversampling repeats existing images."
             ),
         )
+        balance, oversample = _BALANCE_OPTIONS[balance_label]
         seed = st.number_input(
             "Random Seed",
             min_value=0,
@@ -144,14 +147,14 @@ def _render_config_panel() -> None:
         col_start, col_stop = st.columns(2)
         with col_start:
             start_clicked = st.form_submit_button(
-                "▶ Start Training",
+                "Start training",
                 type="primary",
                 disabled=is_running,
                 use_container_width=True,
             )
         with col_stop:
             stop_clicked = st.form_submit_button(
-                "■ Stop",
+                "Stop",
                 type="secondary",
                 disabled=not is_running,
                 use_container_width=True,
@@ -165,6 +168,7 @@ def _render_config_panel() -> None:
             'batch_size': int(batch_size),
             'workers':    int(workers),
             'oversample': oversample,
+            'balance':    balance,
             'seed':       int(seed),
             'augment': augment,
         })
@@ -190,12 +194,13 @@ def _render_config_panel() -> None:
 
 def _render_log_panel() -> None:
     """Training status, progress indicators, and live log."""
-    st.subheader("Training Log")
+    from modules.dashboard.theme import section_header
+    section_header("Training log", "Live output of the training process")
 
     job: TrainingJob | None = st.session_state.get(state.KEY_TRAINING_JOB)
 
     if job is None:
-        st.info("No training job started yet. Configure parameters and click **Start Training**.")
+        st.info("No training job started yet. Configure parameters and click **Start training**.")
         return
 
     training_state: TrainingJobState = job.state
@@ -207,7 +212,7 @@ def _render_log_panel() -> None:
     # ── Status banner ─────────────────────────────────────────────────────────
     if training_state.status == 'running':
         st.success(
-            "🟢 Training in progress — started "
+            "Training in progress — started "
             f"{_format_timestamp(training_state.start_time)} UTC"
         )
 
@@ -232,7 +237,7 @@ def _render_log_panel() -> None:
 
     elif training_state.status == 'completed':
         st.success(
-            "✅ Training completed successfully "
+            "Training completed successfully "
             f"(exit code 0) — finished {_format_timestamp(training_state.end_time)} UTC"
         )
         # Reload model into session state automatically
@@ -247,7 +252,7 @@ def _render_log_panel() -> None:
 
     elif training_state.status == 'stopped':
         st.warning(
-            f"⚠️ Training stopped by user — {_format_timestamp(training_state.end_time)} UTC"
+            f"Training stopped by user — {_format_timestamp(training_state.end_time)} UTC"
         )
 
     # ── Metrics extraction (parse log for best val_acc) ───────────────────────
@@ -271,9 +276,9 @@ def _render_log_panel() -> None:
         ]:
             if path.exists():
                 size_kb = path.stat().st_size / 1024
-                st.caption(f"✅ {label}: `{path}` ({size_kb:.1f} KB)")
+                st.caption(f"{label}: `{path}` ({size_kb:.1f} KB)")
             else:
-                st.caption(f"⚠️ {label}: not found at `{path}`")
+                st.caption(f"{label}: not found at `{path}`")
 
 
 def _start_training(args: dict) -> None:
@@ -329,7 +334,7 @@ def _reload_model_after_training() -> None:
         st.session_state[state.KEY_MODEL_LOADED]  = True
         st.session_state[state.KEY_DEVICE_INFO]   = str(config.DEVICE)
         _mark_model_reloaded()
-        st.success("✅ Model loaded into dashboard automatically.")
+        st.success("Model loaded into the dashboard automatically.")
     except Exception as e:
         st.warning(
             f"Training completed but model auto-load failed: {e}. "

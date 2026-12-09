@@ -31,9 +31,8 @@ def render():
                                          status_badge)
     apply_theme()
     st.title("Digital Twin")
-    st.caption("Module 1 — a simulated industrial plant on an isolated Docker network. "
-               "Samples run in a locked-down sandbox and their traffic is captured for "
-               "dynamic analysis.")
+    st.caption("A simulated industrial plant on an isolated Docker network. Samples run in a "
+               "locked-down sandbox and their traffic is captured for dynamic analysis.")
     st.markdown("---")
 
     ready = _render_prerequisites(section_header, status_badge)
@@ -106,7 +105,7 @@ def _render_controls(section_header):
 # ── FR2.3 node status ─────────────────────────────────────────────────────────
 
 def _render_nodes(section_header, status_badge) -> bool:
-    section_header("Nodes", "Every container of the plant (FR2.3)")
+    section_header("Nodes", "Every container of the plant")
     try:
         rows = tw.status()
     except tw.TwinError as e:
@@ -128,7 +127,7 @@ def _render_nodes(section_header, status_badge) -> bool:
 # ── FR2.2 live log ────────────────────────────────────────────────────────────
 
 def _render_live_log(section_header):
-    section_header("Live traffic log", "Messages exchanged between the nodes (FR2.2), refreshed every 5 s")
+    section_header("Live traffic log", "Messages exchanged between the nodes, refreshed every 5 s")
 
     @st.fragment(run_every=5)
     def _log():
@@ -157,6 +156,7 @@ def _render_run(section_header, kpi_card, COLORS):
     duration = c1.slider("Run time (s)", 10, 120, 30, step=5, key="twin_duration")
     mode = c2.selectbox("Capture", ['auto', 'bridge', 'sandbox'], key="twin_capture",
                         help="bridge: all plant traffic; sandbox: only the sample's traffic")
+    _render_run_steps(COLORS)
     st.caption("The sandbox has no route outside the twin network, a read-only filesystem, no "
                "capabilities and memory/CPU/process limits, and is deleted after the run.")
     if not st.button("Run in twin", type="primary", key="twin_run"):
@@ -188,6 +188,27 @@ def _render_run(section_header, kpi_card, COLORS):
         st.session_state[KEY_RUN] = run.to_dict()
         _pair_evidence(run, uploaded if sample == str(path) else None)
         box.update(label=f"Run finished: {run.flows} connections captured", state="complete")
+
+
+_RUN_STEPS = [
+    ("1  Capture", "tcpdump starts recording every packet on the plant network"),
+    ("2  Run", "the sample runs in the sandbox (172.30.0.100) for the chosen time"),
+    ("3  Clean up", "the sandbox is deleted and the recording stops: traffic.pcap"),
+    ("4  Convert", "Zeek turns the packets into one row per connection: conn.log"),
+    ("5  Analyse", "random forest on the connections; CNN on the same binary; fusion"),
+]
+
+
+def _render_run_steps(COLORS) -> None:
+    """A five-step strip that shows what one run does, in order."""
+    cells = "".join(
+        f'<div style="flex:1;background:{COLORS["bg_secondary"]};border:1px solid {COLORS["border"]};'
+        f'border-radius:8px;padding:10px 12px;">'
+        f'<div style="font-size:12px;font-weight:600;color:{COLORS["accent"]};margin-bottom:4px;">{t}</div>'
+        f'<div style="font-size:12px;color:{COLORS["text_secondary"]};line-height:1.4;">{d}</div></div>'
+        for t, d in _RUN_STEPS)
+    st.markdown(f'<div style="display:flex;gap:8px;margin:6px 0 10px;">{cells}</div>',
+                unsafe_allow_html=True)
 
 
 def _pair_evidence(run: tw.RunResult, sample_bytes) -> None:
@@ -258,7 +279,7 @@ def _render_run_result(run: dict, section_header, kpi_card):
     mix = tw.protocol_mix(flows)
     c1, c2 = st.columns(2)
     fig = px.bar(mix, x='protocol', y='connections', text='connections')
-    apply_chart_theme(fig, 'Connections by protocol (FR2.4)')
+    apply_chart_theme(fig, 'Connections by protocol')
     c1.plotly_chart(fig, use_container_width=True)
     lab = pd.DataFrame([{'label': k, 'connections': v} for k, v in run['label_counts'].items()])
     fig2 = px.bar(lab, x='connections', y='label', orientation='h', text='connections')
@@ -271,6 +292,9 @@ def _render_run_result(run: dict, section_header, kpi_card):
                      hide_index=True, use_container_width=True)
         st.download_button("Download conn.log", Path(run['conn_log']).read_bytes(),
                            file_name=f"{run['run_id']}.conn.log", key="twin_dl")
+    st.caption(f"Saved in `{run['run_dir']}`: traffic.pcap (raw packets), conn.log (one row per "
+               "connection), conn.log.labeled (with ground-truth labels, used for training) and "
+               "run.json (sample, SHA-256, timing, label counts).")
     if run.get('sandbox_output'):
         with st.expander("Sample output (sandbox stdout)"):
             st.code('\n'.join(run['sandbox_output']), language=None)

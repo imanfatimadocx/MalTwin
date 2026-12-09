@@ -14,3 +14,12 @@ address = "127.0.0.1"
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+# Dark theme matching modules/dashboard/theme.py, so tables, inputs and uploaders
+# are dark too (they otherwise follow Streamlit's light default)
+base = "dark"
+primaryColor = "#E8A020"
+backgroundColor = "#0D1117"
+secondaryBackgroundColor = "#161B22"
+textColor = "#E6EDF3"

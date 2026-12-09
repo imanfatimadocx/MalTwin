@@ -80,6 +80,8 @@ class TrainingJob:
             cmd += ['--workers', str(args['workers'])]
         if 'oversample' in args:
             cmd += ['--oversample', str(args['oversample'])]
+        if 'balance' in args:
+            cmd += ['--balance', str(args['balance'])]
         if 'seed' in args:
             cmd += ['--seed', str(args['seed'])]
         if args.get('augment'):

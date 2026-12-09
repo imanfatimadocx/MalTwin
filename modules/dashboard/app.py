@@ -43,7 +43,7 @@ def configure_page() -> None:
         menu_items={
             'Get Help': None,
             'Report a bug': None,
-            'About': "MalTwin v1.0 — COMSATS University Islamabad",
+            'About': "MalTwin — IIoT malware detection with a Digital Twin",
         },
     )
 
@@ -61,7 +61,7 @@ def _check_network_binding() -> None:
         server_addr = os.environ.get('STREAMLIT_SERVER_ADDRESS', '127.0.0.1')
         if server_addr not in ('localhost', '127.0.0.1', '::1'):
             st.warning(
-                "Security Notice (SRS SEC-5): "
+                "Security notice: "
                 "This dashboard is accessible on a non-localhost network interface "
                 f"(`{server_addr}`). "
                 "MalTwin is a research prototype and is not hardened for external exposure. "
@@ -155,11 +155,11 @@ def render_sidebar() -> str:
         "Dashboard",
         "Binary Upload",
         "Malware Detection",
-        "Dataset Gallery",
+        "Digital Twin",
         "Dynamic Analysis",
         "Hybrid Verdict",
         "Model Training",
-        "Digital Twin",
+        "Dataset Gallery",
     ]
     page = st.sidebar.radio(
         "nav",
@@ -222,16 +222,6 @@ def render_sidebar() -> str:
         )
     except Exception:
         pass
-
-    st.sidebar.markdown(
-        f'<div style="position:absolute;bottom:20px;left:16px;right:16px;">'
-        f'<div style="font-family:\'DM Sans\',sans-serif;font-size:11px;'
-        f'color:{COLORS["text_secondary"]};">COMSATS University Islamabad</div>'
-        f'<div style="font-family:\'DM Sans\',sans-serif;font-size:11px;'
-        f'color:{COLORS["text_secondary"]};">BS Cyber Security 2023-2027</div>'
-        f'</div>',
-        unsafe_allow_html=True,
-    )
 
     return page
 
